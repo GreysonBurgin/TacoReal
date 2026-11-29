@@ -1,0 +1,19 @@
+# GitHub switches off scheduled workflows in a public repository after 60 days with no commits.
+# Twice a month this re-enables the two scheduled workflows, which restarts that 60-day count.
+name: Keep the schedule running
+on:
+  schedule:
+    - cron: '41 15 1,15 * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-enable the scheduled workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable"
