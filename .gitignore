@@ -17,3 +17,4 @@ deck-assets/
 loop/
 .sheet-facts.json
 __pycache__/
+.sheet-stale

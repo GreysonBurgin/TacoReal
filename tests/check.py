@@ -6,14 +6,35 @@ import json, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 import build
 node = shutil.which('node')
-if '--from-sheet' in sys.argv:      # the scheduled rebuild: read the owner's sheet first. Any trouble, and the site is built from src/data as usual.
-    facts = os.path.join(ROOT, '.sheet-facts.json')
+STALE_AFTER_HOURS = 24      # a last good copy older than this means the sheet has been unreadable for a day: say so loudly
+if '--from-sheet' in sys.argv:      # the scheduled rebuild: read the owner's sheet first; if it cannot be read, use the last good copy the site itself keeps; only then src/data.
+    import datetime, urllib.request
+    facts = os.path.join(ROOT, '.sheet-facts.json'); stale = os.path.join(ROOT, '.sheet-stale'); why = ''
+    if os.path.exists(stale): os.remove(stale)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    def use(data): open(facts, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False)); os.environ['TACO_FACTS'] = facts
+    def flag(msg): open(stale, 'w', encoding='utf-8').write(msg + '\n'); print(msg)
     try:
         r = subprocess.run([node, os.path.join(ROOT, 'tools', 'sheet-facts.js')], capture_output=True, text=True, timeout=60) if node else None
-        if r and r.returncode == 0 and r.stdout.strip():
-            open(facts, 'w', encoding='utf-8').write(r.stdout); os.environ['TACO_FACTS'] = facts
-        else: print('Sheet not read (%s); building from src/data.' % ((r.stderr.strip() or 'no answer') if r else 'Node is not installed'))
-    except (subprocess.TimeoutExpired, OSError) as e: print('Sheet not read (%s); building from src/data.' % e)
+        data = json.loads(r.stdout) if r and r.returncode == 0 and r.stdout.strip() else None
+        if data and build.usable(data): data['readAt'] = now.strftime('%Y-%m-%dT%H:%M:%SZ'); use(data)
+        else: why = ((r.stderr.strip() or 'what it sent was incomplete') if r else 'Node is not installed')
+    except (subprocess.TimeoutExpired, OSError, ValueError) as e: why = str(e)
+    connected = bool(json.loads(build.read('data', 'site.json')).get('sheet', {}).get('api'))
+    if why and connected:
+        last = None
+        try:
+            base_url = json.loads(build.read('data', 'site.json')).get('site', {}).get('url', '').rstrip('/')
+            with urllib.request.urlopen(os.environ.get('TACO_LAST_GOOD') or base_url + '/last-good.json', timeout=20) as resp: last = json.loads(resp.read().decode('utf-8'))
+        except Exception as e: print('No last good copy on the site (%s).' % e)
+        if last and build.usable(last):
+            use(last); read_at = str(last.get('readAt', ''))
+            try: age = (now - datetime.datetime.strptime(read_at, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)).total_seconds() / 3600
+            except ValueError: age = None
+            print('Sheet not read (%s); building from the last good copy, read %s.' % (why, read_at or 'at an unknown time'))
+            if age is None or age > STALE_AFTER_HOURS: flag('The owner\'s sheet has not been readable since %s (%s). The site is showing the facts from that time. See setup/HOSTING.md, "If the sheet stops answering".' % (read_at or 'an unknown time', why))
+        else: flag('Sheet not read (%s) and the site has no last good copy; built from src/data. See setup/HOSTING.md, "If the sheet stops answering".' % why)
+    elif why: print('Sheet not read (%s); building from src/data.' % why)
 pages = build.build(); DIST = build.DIST
 site, menu = build.load_data()
 files = set(os.listdir(DIST)); bad = []

@@ -190,6 +190,7 @@ def build():
             else: shutil.copyfile(os.path.join(SRC, folder, f), os.path.join(DIST, f))
 
     site, menu = load_data()
+    if USED_FACTS: write('last-good.json', json.dumps(USED_FACTS, ensure_ascii=False))   # the sheet as last read, kept in the site itself: the next rebuild falls back to it if the sheet cannot be read
     url = {
         'site-data.js': write('site-data.js', '/* Made by build.py from src/data/site.json. Edit that file, not this one. */\nwindow.TACO_SITE = ' + json.dumps(site, indent=2, ensure_ascii=False) + ';\n'),
         'menu-data.js': write('menu-data.js', '/* Made by build.py from src/data/menu.json. Edit that file, not this one. */\nwindow.TACO_MENU = ' + json.dumps(menu, indent=2, ensure_ascii=False) + ';\n'),
@@ -234,7 +235,7 @@ def build():
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join('  <url><loc>%s%s</loc></url>\n' % (base, '' if p == 'index' else p + '.html') for p in live) + '</urlset>\n')
     stale = [f for f in left if not os.path.exists(os.path.join(SRC, 'static', f)) and not os.path.exists(os.path.join(SRC, 'editor', f))
-             and f not in url and f not in ('robots.txt', 'sitemap.xml') and not f.startswith('page-') and f[:-5] not in pages]
+             and f not in url and f not in ('robots.txt', 'sitemap.xml', 'last-good.json') and not f.startswith('page-') and f[:-5] not in pages]
     if stale: sys.exit('Old files could not be removed from dist/ and would be published: %s. Delete the dist folder and build again.' % ', '.join(stale))
     return pages
 
@@ -254,8 +255,12 @@ def usable(facts):
         return True
     except (KeyError, TypeError, AttributeError): return False
 
+USED_FACTS = None     # the sheet facts the last load_data() wrote into the pages, if any; build() publishes them as last-good.json
+
 def load_data():
     """site.json and menu.json; with TACO_FACTS set (the scheduled rebuild), the owner's sheet is laid over them if it is usable."""
+    global USED_FACTS
+    USED_FACTS = None
     site = json.loads(read('data', 'site.json')); menu = json.loads(read('data', 'menu.json'))
     path = os.environ.get('TACO_FACTS')
     if path:
@@ -271,6 +276,7 @@ def load_data():
                 for g in groups:
                     for it in g['items']: it.pop('soldOut', None)     # "sold out today" is only ever shown live, never baked in
                 menu['groups'] = groups
+            USED_FACTS = facts
             print('Facts from the owner\'s sheet were written into the pages.')
         else: print('The sheet\'s facts were not usable; built from src/data instead.')
     return site, menu
