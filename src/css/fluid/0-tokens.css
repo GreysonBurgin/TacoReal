@@ -39,7 +39,7 @@
   --pad-nav: clamp(1rem, -3rem + 5vw, 1.5rem);   /* beside the Order button: 16 px at 1280 wide, 24 px from 1440 */
 
   /* widths, heights and lines */
-  --w-page: 100rem; --w-narrow: 73.75rem; --w-column: 70rem; --w-text: 62ch;
+  --w-page: 100rem; --w-narrow: 73.75rem; --w-column: 70rem; --w-sheet: 47.5rem; --w-text: 62ch;
   --bar: clamp(4rem, 3.3554rem + 2.6446vw, 6rem);   /* the header's height: 64 to 96 px */
   --strip: 2.25rem;   /* the hours line above the header on phones */
   --rule: 0.125rem; --hair: 0.0625rem; --ring: 0.1875rem; --radius: 0.25rem;   /* 2, 1, 3 and 4 px */

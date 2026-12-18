@@ -154,20 +154,6 @@ html.m .p-about .reg blockquote p { font-size: 24px; }
 html.m .p-about .foot { flex-direction: column; gap: 12px; align-items: flex-start; }
 
 /* ---------- Secret menu ---------- */
-html.m .p-secret .dark { height: 520px; }
-html.m .p-secret .dark h1 { font-size: 72px; }
-html.m .p-secret .dark p { font-size: 18px; }
-html.m .p-secret .list { padding: 52px 20px 60px; }
-html.m .p-secret .sheet { width: auto; }
-html.m .p-secret .sheet h2 { font-size: 30px; }
-html.m .p-secret ul.items { margin-bottom: 44px; }
-html.m .p-secret .item .name { font-size: 22px; }
-html.m .p-secret .item .desc { font-size: 16px; }
-html.m .p-secret .rules { grid-template-columns: 1fr; gap: 28px; padding-top: 30px; }
-html.m .p-secret .out { flex-direction: column; align-items: flex-start; gap: 20px; padding: 44px 20px; }
-html.m .p-secret .out .slash { display: none; }
-html.m .p-secret .out h2 { font-size: 30px; }
-html.m .p-secret .out p { font-size: 17px; }
 
 /* comfortable tap targets */
 html.m .site-foot p a { padding: 5px 0; }
