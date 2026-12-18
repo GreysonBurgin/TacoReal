@@ -20,9 +20,11 @@
   nav.id=nav.id||'mainnav';
   var b=document.createElement('button'); b.type='button'; b.className='navtog'; b.setAttribute('aria-controls',nav.id); b.setAttribute('aria-expanded','false'); b.textContent='Menu';
   hd.insertBefore(b, nav);
+  var wide=window.matchMedia?matchMedia('(min-width: 80em)'):null;
+  function folded(){ return H.classList.contains('m')||(document.body.classList.contains('fluid')&&!(wide&&wide.matches)); }
   function set(o){ hd.classList.toggle('nav-open',o); b.setAttribute('aria-expanded',String(o)); b.textContent=o?'Close':'Menu'; }
   b.addEventListener('click', function(){ set(!hd.classList.contains('nav-open')); });
   nav.addEventListener('click', function(e){ if(e.target.closest('a')) set(false); });
   addEventListener('keydown', function(e){ if(e.key==='Escape'&&hd.classList.contains('nav-open')){ set(false); b.focus(); } });
-  addEventListener('resize', function(){ if(!H.classList.contains('m')) set(false); });
+  addEventListener('resize', function(){ if(!folded()) set(false); });
 })();

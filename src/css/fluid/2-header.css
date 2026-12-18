@@ -1,0 +1,46 @@
+/* The top of every page: the skip link, the concept line (until the switch) and the header.
+   Phones: an hours line, then logo, Order and a Menu button; the hours line scrolls away and the rest stays.
+   Medium: one row with the hours in it. Wide: the full navigation. Without script the links sit in a row under the bar. */
+.skip { position: absolute; left: var(--s-4); top: -8rem; z-index: 100; background: var(--ink); color: var(--surface); padding: var(--s-3) var(--s-4); border-radius: var(--radius); font: 500 var(--t-small)/1.2 var(--sans); text-decoration: none; }
+.skip:focus { top: var(--s-3); outline: var(--ring) solid var(--sage); outline-offset: var(--rule); }
+
+#concept { background: var(--ink); color: var(--surface); text-align: center; padding: var(--s-3) var(--gutter-bar); font-size: var(--t-small); font-weight: 500; line-height: 1.4; }
+#concept a { color: inherit; text-underline-offset: 0.2em; margin-left: var(--s-2); display: inline-block; padding-block: var(--s-1); }
+#concept a:focus-visible { outline-color: var(--sage); }
+
+.page > header { position: sticky; top: calc(-1 * var(--strip)); z-index: 20; background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-2); padding: 0 min(var(--gutter-bar), 4vw); }
+.page > header > a:first-child { order: 1; flex: 0 1 auto; min-width: 0; display: flex; align-items: center; min-height: var(--bar); }
+.page > header > a:first-child img { max-height: min(clamp(1.875rem, 1.5124rem + 1.4876vw, 3rem), 15.45vw - 1.745rem); width: auto; height: auto; display: block; }   /* under 375 wide the logo gives way so the row stays one row */
+.page > header .side { display: contents; }
+.page > header .hrs { white-space: nowrap; order: 0; flex: 0 0 100%; height: var(--strip); display: flex; align-items: center; justify-content: center; gap: var(--s-2); font-size: var(--t-small); color: var(--ink-muted); text-decoration: none; border-bottom: var(--hair) solid var(--line); }
+.page > header .hrs .dot { width: 0.625rem; height: 0.625rem; background: var(--focus); border-radius: 0.125rem; }
+.page > header .cta { order: 2; margin-left: auto; display: inline-flex; align-items: center; gap: var(--s-2); flex: none; min-height: 2.75rem; padding: var(--s-2); background: var(--ink); color: var(--surface); font-size: var(--t-small); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.navtog { order: 3; flex: none; min-height: 2.75rem; padding: var(--s-2); font-size: var(--t-small); font-weight: 500; background: none; border: var(--rule) solid var(--ink); cursor: pointer; }
+.page > header nav { order: 5; flex: 0 0 100%; display: flex; flex-wrap: wrap; column-gap: var(--s-5); padding-bottom: var(--s-2); font-size: var(--t-body); font-weight: 500; }
+.page > header nav .sl { display: none; }
+.page > header nav a { color: var(--ink); text-decoration: none; padding: var(--s-3) 0; border-bottom: var(--ring) solid transparent; }
+.page > header nav a[aria-current] { border-bottom-color: var(--ink); }
+/* with script, the links fold away behind the Menu button and drop down as a list */
+.js .page > header nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; flex-wrap: nowrap; background: var(--surface); padding: var(--s-1) min(var(--gutter-bar), 4vw) var(--s-4); border-bottom: var(--hair) solid var(--ink); font-size: var(--t-lead); }
+.js .page > header.nav-open nav { display: flex; }
+.js .page > header nav a { padding: var(--s-4) 0; border-bottom: var(--hair) solid var(--line); }
+.js .page > header nav a[aria-current] { font-family: var(--display); border-bottom-color: var(--line); }
+
+@media (min-width: 48em) {
+  .page > header { top: 0; column-gap: var(--s-4); padding-inline: var(--gutter-bar); }
+  .page > header .hrs { order: 2; flex: none; height: auto; margin-left: auto; border-bottom: 0; }
+  .page > header .cta { margin-left: 0; padding-inline: var(--s-5); font-size: var(--t-body); }
+  .navtog { padding-inline: var(--s-4); font-size: var(--t-body); }
+}
+@media (min-width: 80em) {
+  .navtog { display: none; }
+  .page > header, .js .page > header { flex-wrap: nowrap; justify-content: space-between; }
+  .page > header nav, .js .page > header nav { order: 1; flex: none; display: flex; flex-direction: row; align-items: center; position: static; column-gap: var(--gap-nav); padding: 0; border: 0; background: none; font-size: var(--t-nav); }
+  .page > header nav .sl { display: block; }
+  .page > header nav a, .js .page > header nav a { padding: var(--s-2) 0; border-bottom: var(--ring) solid transparent; }
+  .page > header nav a[aria-current], .js .page > header nav a[aria-current] { font-family: inherit; border-bottom-color: var(--ink); }
+  .page > header .hrs { margin-left: 0; }
+  .page > header .side { display: flex; align-items: center; gap: var(--pad-nav); order: 2; }
+  .page > header .cta { padding-inline: var(--pad-nav); font-size: var(--t-nav); }
+  .page > header > a:first-child { flex: none; }
+}

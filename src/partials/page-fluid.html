@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+{{meta}}
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="{{site.css}}">
+<link rel="stylesheet" href="{{page.css}}">
+</head>
+<body class="p-{{page}} fluid">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="page">
+  {{header}}
+{{main}}
+  {{footer}}
+</div>
+{{scripts}}
+</body>
+</html>

@@ -73,6 +73,26 @@ home = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
 ld = json.loads(re.search(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', home, re.S).group(1).replace('<\\/', '</'))
 check(ld['telephone'] == site['info']['phone'] and len(ld['openingHoursSpecification']) == sum(1 for h in site['hours'] if not h.get('closed')), 'index.html: the facts for search engines do not match site.json')
 check(build.clock(1440, True) == '12 am' and build.clock(720, True) == '12 pm' and build.clock(1290) == '9:30', 'build.py: times are written wrongly')
+# ---- the rebuilt (fluid) system keeps to its tokens. One page at a time moves onto it; these rules hold for every file that has.
+FLUID = os.path.join(build.SRC, 'css', 'fluid'); BREAKS = ('(min-width: 48em)', '(min-width: 80em)', '(prefers-reduced-motion: reduce)')
+def css_files(folder): return [os.path.join(d, f) for d, _, fs in os.walk(folder) for f in sorted(fs) if f.endswith('.css')]
+for path in css_files(FLUID):
+    name = os.path.relpath(path, build.SRC); css = re.sub(r'/\*.*?\*/', '', open(path, encoding='utf-8').read(), flags=re.S)
+    if not name.endswith('0-tokens.css'):
+        check(not re.search(r'#[0-9a-fA-F]{3,8}\b|\b(rgb|hsl)a?\(', css), '%s: a colour is written here instead of in 0-tokens.css' % name)
+    check(not re.search(r'\d(\.\d+)?px\b', css), '%s: a size is in px; use a token or rem' % name)
+    for size in re.findall(r'font-size:\s*([^;}]+)', css):
+        check(re.fullmatch(r'var\(--t-[a-z0-9-]+\)|[\d.]+em|inherit', size.strip()), '%s: font-size %s is not a step of the type scale' % (name, size.strip()))
+    for short in re.findall(r'[\s;{]font:\s*([^;}]+)', css):
+        check('var(--t-' in short or short.strip() == 'inherit', '%s: font %s does not use a step of the type scale' % (name, short.strip()))
+    for q in re.findall(r'@media\s*([^{]+)', css): check(q.strip() in BREAKS, '%s: @media %s is not one of the named breakpoints' % (name, q.strip()))
+    check('html.m' not in css and 'zoom' not in css, '%s: the old phone switch or zoom is used' % name)
+fluid_pages = [p for p in pages if build.front(build.read('pages', p + '.html'))[0].get('frame') == 'fluid']
+for p in fluid_pages:
+    built = open(os.path.join(DIST, p + '.html'), encoding='utf-8').read()
+    check(' style="' not in built, '%s.html: an inline style is left in a rebuilt page' % p)
+    check('fluid.css' in built and 'site.css' not in built and '.style.zoom' not in built, '%s.html: a rebuilt page still loads the old frame' % p)
+print('Rebuilt on the tokens: %d of %d pages (%s).' % (len(fluid_pages), len(pages), ', '.join(fluid_pages) or 'none'))
 gs = open(os.path.join(ROOT, 'setup', 'editor-backend.gs'), encoding='utf-8').read()
 check("var PASSCODE = 'change-me-before-deploying';" in gs, 'setup/editor-backend.gs: a real passcode must never be saved in the repository')
 for t in ('backend.test.js', 'sheet.test.js'):

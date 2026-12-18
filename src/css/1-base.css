@@ -24,6 +24,7 @@ nav .sl .offset { fill: #91ac7f; }
 nav .sl .face { fill: var(--ink); stroke: var(--surface); stroke-width: 3; }
 header .side { display: flex; align-items: center; gap: 24px; }
 header .hrs .dot { width: 10px; height: 10px; background: #3f6b36; border-radius: 2px; }
+header .cta .ext { margin-left: 8px; font-size: 0.9em; }
 header .cta { background: var(--ink); color: var(--surface); padding: 14px 24px; font-weight: 500; text-decoration:none; }
 nav { display: flex; align-items: center; gap: 18px; font-size: 18px; font-weight: 500; }
 header .hrs { font-size: 16px; color: var(--ink-muted); display: flex; align-items: center; gap: 8px; text-decoration: none; }

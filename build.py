@@ -9,6 +9,7 @@ Needs only Python 3. Nothing to install.
 src/pages/      one file per page: the part between the header and the footer
 src/partials/   the page frame, the header and the footer, written once
 src/css/        1-base, 2-footer, 3-phone are joined into site.css; css/pages/ holds each page's own styles
+                css/fluid/ is the rebuilt system (tokens, shared pieces, header, footer), joined into fluid.css; css/fluid/pages/ holds the rebuilt pages' own styles
 src/js/         ui.js (menus, in-page links), site.js (puts the facts on the page), sheet.js (reads the owner's sheet)
 src/data/       site.json and menu.json: every fact that appears in more than one place
 src/static/     images, fonts, video; copied as they are
@@ -195,11 +196,13 @@ def build():
         'site-data.js': write('site-data.js', '/* Made by build.py from src/data/site.json. Edit that file, not this one. */\nwindow.TACO_SITE = ' + json.dumps(site, indent=2, ensure_ascii=False) + ';\n'),
         'menu-data.js': write('menu-data.js', '/* Made by build.py from src/data/menu.json. Edit that file, not this one. */\nwindow.TACO_MENU = ' + json.dumps(menu, indent=2, ensure_ascii=False) + ';\n'),
         'site.css': write('site.css', '\n'.join(read('css', f) for f in sorted(os.listdir(os.path.join(SRC, 'css'))) if f.endswith('.css'))),
+        'fluid.css': write('fluid.css', '\n'.join(read('css', 'fluid', f) for f in sorted(os.listdir(os.path.join(SRC, 'css', 'fluid'))) if f.endswith('.css'))),
     }
     for f in ('ui.js', 'site.js', 'sheet.js'): url[f] = write(f, read('js', f))
 
     conf = site.get('site', {}); share = 'share.jpg' if os.path.exists(os.path.join(SRC, 'static', 'share.jpg')) else ''
-    frame, header, footer = read('partials', 'page.html'), read('partials', 'header.html').strip(), read('partials', 'footer.html').strip()
+    frames = {'': read('partials', 'page.html'), 'fluid': read('partials', 'page-fluid.html')}      # a page says <!-- frame: fluid --> once it has been rebuilt on the tokens
+    header, footer = read('partials', 'header.html').strip(), read('partials', 'footer.html').strip()
     base_path = urlparse(conf.get('url', '')).path or '/'
     if not base_path.endswith('/'): base_path += '/'
     menu_body, menu_jump = menu_html(menu, site.get('pricesChecked'))
@@ -210,7 +213,8 @@ def build():
         h = header.replace('href="%s"' % file, 'href="%s" aria-current="page"' % file)
         f = footer
         if page == 'index': h, f = h.replace('href="index.html#', 'href="#'), f.replace('href="index.html#', 'href="#')
-        css = os.path.join('css', 'pages', meta.get('css', page) + '.css')
+        fluid = meta.get('frame') == 'fluid'
+        css = os.path.join('css', 'fluid', 'pages', meta.get('css', page) + '.css') if fluid else os.path.join('css', 'pages', meta.get('css', page) + '.css')
         page_css = write('page-%s.css' % meta.get('css', page), read(css)) if os.path.exists(os.path.join(SRC, css)) else ''
         scripts = ['<script src="%s"></script>' % url['site-data.js']]
         scripts += ['<script src="%s"></script>' % url[s] for s in meta.get('load', '').split()]
@@ -220,8 +224,8 @@ def build():
         if conf.get('concept'):
             note = '<div id="concept" role="note">%s <a href="%s">The official site<span aria-hidden="true"> ↗</span></a></div>\n  ' % (esc(conf.get('conceptText', 'A design concept.')), esc(conf.get('officialUrl', '#')))
             h = note + h
-        out = frame
-        for k, v in (('title', meta.get('title', 'T/aco')), ('meta', '\n'.join(head)), ('site.css', url['site.css']), ('page.css', page_css), ('page', page),
+        out = frames['fluid' if fluid else '']
+        for k, v in (('title', meta.get('title', 'T/aco')), ('meta', '\n'.join(head)), ('site.css', url['fluid.css' if fluid else 'site.css']), ('page.css', page_css), ('page', page),
                      ('header', h), ('main', main), ('footer', f), ('scripts', '\n'.join(scripts))):
             out = out.replace('{{%s}}' % k, v)
         if not page_css: out = out.replace('<link rel="stylesheet" href="">\n', '')

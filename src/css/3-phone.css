@@ -91,34 +91,6 @@ html.m .site-foot .cols p .s { display: none; }
 html.m .site-foot .cols p a { display: inline-block; margin-right: 14px; }
 
 /* ---------- Menu ---------- */
-html.m .p-menu .paper { padding: 32px 20px 0; }
-html.m .p-menu .paper h1 span { font-size: 23vw; -webkit-text-stroke-width: 2px; text-shadow: 4px 4px 0 var(--sage); }
-html.m .p-menu .paper .tag { font-size: 20px; margin: 18px 0 10px; }
-html.m .p-menu .paper .intro { font-size: 15px; }
-html.m .p-menu .paper .orn { margin-top: 26px; }
-html.m .p-menu .row.c { padding: 20px 16px 0; flex-wrap: wrap; justify-content: center; gap: 4px 0; font-size: 16px; }
-html.m .p-menu .row.c .sl { display: none; }
-html.m .p-menu .row.c a { padding: 9px 11px; }
-html.m .p-menu .cstart { padding-top: 18px; }
-html.m .p-menu .menu { padding: 8px 20px 40px !important; }
-html.m .p-menu .grp { padding: 34px 0 30px; scroll-margin-top: 72px; }
-html.m .p-menu .grp h2 { font-size: 40px; margin-bottom: 26px; }
-html.m .p-menu .items { grid-template-columns: 1fr; gap: 24px; }
-html.m .p-menu .items.compact { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
-html.m .p-menu .it h3 { font-size: 21px; }
-html.m .p-menu .compact .it h3 { font-size: 16px; }
-html.m .p-menu .it .p { display: inline-block; }
-html.m .p-menu .it .ds { font-size: 15px; }
-html.m .p-menu .barnote { font-size: 15px; }
-html.m .p-menu .fine { font-size: 14px; padding-top: 20px; }
-html.m .p-menu .top { height: 330px; margin-top: 0; }
-html.m .p-menu .top .table { width: 760px; max-width: none; left: 50%; margin-left: -520px; }
-html.m .p-menu .order-here { top: 44px; }
-html.m .p-menu .order-here .btn { font-size: 17px; padding: 14px 20px; }
-html.m .p-menu .vocab { flex-wrap: wrap; justify-content: center; gap: 6px 18px; padding: 24px 20px 32px; font-size: 22px; }
-html.m .p-menu .top { height: 310px; }
-html.m .p-menu .top .table { width: 580px; left: auto; right: -8px; margin-left: 0; }
-html.m .p-menu .order-here { top: 18px; }
 
 /* ---------- Catering: no pinned scroll on a phone. the line, then the three ways stacked. ---------- */
 html.m .p-catering .title { padding: 84px 20px; background: linear-gradient(rgba(20,12,6,0.58), rgba(20,12,6,0.58)), url("flatlay.webp") center / cover no-repeat; }
