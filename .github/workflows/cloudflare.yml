@@ -1,0 +1,36 @@
+# Builds the site, checks it, and uploads dist/ to the Cloudflare Pages project in T/aco's account.
+# For now it runs for the fluid branch and by hand, as the preview of the rebuild. At the switch it takes over from pages.yml.
+# Needs two repository secrets: CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (permission: Account, Cloudflare Pages, Edit).
+name: Publish to Cloudflare
+on:
+  push:
+    branches: [fluid]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-${{ github.ref_name }}
+  cancel-in-progress: true
+env:
+  PROJECT: tacocolorado                    # the Pages project; its address is <PROJECT>.pages.dev, and each branch gets <branch>.<PROJECT>.pages.dev
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop early if the secrets are missing
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Add the repository secrets CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN, then run this again."; exit 1; fi
+      - name: Work out this build's address
+        run: |
+          if [ "$GITHUB_REF_NAME" = "main" ]; then echo "TACO_URL=https://$PROJECT.pages.dev" >> "$GITHUB_ENV"; else echo "TACO_URL=https://$GITHUB_REF_NAME.$PROJECT.pages.dev" >> "$GITHUB_ENV"; fi
+      - run: python3 tests/check.py --from-sheet   # reads the owner's sheet (falls back to the last good copy, then src/data), builds the site for that address and checks it; a failure stops here
+      - name: Create the Pages project the first time
+        run: npx --yes wrangler@4 pages project list | grep -qw "$PROJECT" || npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main
+      - name: Upload
+        run: npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch="$GITHUB_REF_NAME" --commit-dirty=true
+      - name: Say so if the sheet has stopped answering
+        run: |
+          if [ -f .sheet-stale ]; then cat .sheet-stale; exit 1; fi

@@ -266,6 +266,7 @@ def load_data():
     global USED_FACTS
     USED_FACTS = None
     site = json.loads(read('data', 'site.json')); menu = json.loads(read('data', 'menu.json'))
+    if os.environ.get('TACO_URL'): site.setdefault('site', {})['url'] = os.environ['TACO_URL']      # the same source published at a second address (the Cloudflare preview) builds its links for that address
     path = os.environ.get('TACO_FACTS')
     if path:
         try:

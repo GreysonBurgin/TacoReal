@@ -24,7 +24,7 @@ if '--from-sheet' in sys.argv:      # the scheduled rebuild: read the owner's sh
     if why and connected:
         last = None
         try:
-            base_url = json.loads(build.read('data', 'site.json')).get('site', {}).get('url', '').rstrip('/')
+            base_url = (os.environ.get('TACO_URL') or json.loads(build.read('data', 'site.json')).get('site', {}).get('url', '')).rstrip('/')
             with urllib.request.urlopen(os.environ.get('TACO_LAST_GOOD') or base_url + '/last-good.json', timeout=20) as resp: last = json.loads(resp.read().decode('utf-8'))
         except Exception as e: print('No last good copy on the site (%s).' % e)
         if last and build.usable(last):
