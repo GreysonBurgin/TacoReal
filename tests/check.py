@@ -73,6 +73,19 @@ for name in ('menu', 'secret', 'about'):      # the prices ruling: no per-item p
     check(not re.search(r'\$\s?\d', re.sub(r'<script.*?</script>', '', build.read('pages', name + '.html'), flags=re.S)), '%s.html: a price is typed into the page' % name)
 if not os.environ.get('TACO_FACTS'): check(not re.search(r'\$\s?\d', json.dumps([[g['name'], g.get('note', ''), [(i['name'], i.get('desc', ''), i.get('tags', [])) for i in g['items']]] for g in menu['groups']])), 'menu.json: a price is written into a name, description, tag or note')
 home = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
+# ---- what the owner can change is written into the pages from the data, never typed into a page
+texts = build.more_texts(site.get('texts') or {})
+for name, keys in (('index', ('hhHeading', 'hhStart', 'hhTime', 'hhDeal', 'hhLate', 'hhLateDeal', 'hhAlso', 'monday', 'tuesday')), ('catering', ('cateringPickup', 'cateringDropoff', 'cateringFull'))):
+    built = open(os.path.join(DIST, name + '.html'), encoding='utf-8').read()
+    for k in keys: check(re.search(r'data-t="%s"[^>]*>%s<' % (k, re.escape(build.esc(texts[k]))), built), '%s.html: the wording for %s is not the one in the data' % (name, k))
+for name, key in (('catering', 'catering'), ('events', 'events')):
+    built = open(os.path.join(DIST, name + '.html'), encoding='utf-8').read(); block = re.search(r'data-list="%s"[^>]*>(.*?)</ul>' % key, built, re.S)
+    check(block and block.group(1).count('<li>') == len(site['lists'][key]) and all(build.esc(a) in block.group(1) and build.esc(b) in block.group(1) for a, b in site['lists'][key]), '%s.html: the list is not the one in the data' % name)
+secret = open(os.path.join(DIST, 'secret.html'), encoding='utf-8').read()
+check(all(build.mesc(i['name']) in secret for g in site.get('secret', []) for i in g['items']) and '{{' not in secret, 'secret.html: the secret menu is not the one in the data')
+check('"price"' not in open(os.path.join(DIST, 'menu-data.js'), encoding='utf-8').read(), 'menu-data.js: a price is published in the data')
+ed = open(os.path.join(DIST, 'editor.html'), encoding='utf-8').read()
+check('{{' not in ed and '--surface:' in ed and ' style=' not in ed, 'editor.html: its styles were not written in from the tokens')
 ld = json.loads(re.search(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', home, re.S).group(1).replace('<\\/', '</'))
 check(ld['telephone'] == site['info']['phone'] and len(ld['openingHoursSpecification']) == sum(1 for h in site['hours'] if not h.get('closed')), 'index.html: the facts for search engines do not match site.json')
 check(build.clock(1440, True) == '12 am' and build.clock(720, True) == '12 pm' and build.clock(1290) == '9:30', 'build.py: times are written wrongly')

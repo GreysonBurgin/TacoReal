@@ -57,6 +57,9 @@
 .hh p:not(.mark) { line-height: 1.5; margin: 0 0 var(--s-2); color: var(--ink-muted); }
 .hh p b { font-weight: 500; color: var(--ink); }
 .hh .more { margin-top: var(--s-3); font-size: var(--t-small); }
+.hh p:not(.mark):not(:has(> :not([hidden]))) { display: none; }   /* a line whose every part the owner emptied */
+.hh .more .day:has([hidden]) { display: none; }   /* a special the owner emptied takes its day with it */
+.hh .more .day:not(:has([hidden])) + .day:not(:has([hidden]))::before { content: " · "; }
 .cuts { position: relative; margin-top: var(--s-6); }
 .cut-a { height: 21.25rem; background: url("cilantro.webp") 50% 30% / cover no-repeat; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
 .cut-b, .leaves { display: none; }

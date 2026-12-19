@@ -107,7 +107,32 @@ def place_facts(page_html, site):
             if first[0]: first[0] = False; return long
             return ''
         out = re.sub(r'<div data-day-group>.*?</div>(?:\n\s*(?=<div data-day-group>))?', group, out, flags=re.S)
+    texts = more_texts(site.get('texts') or {})
+    def text(m):      # wording the owner can change (happy hour, the specials, catering's three prices); an emptied one is hidden
+        v = texts.get(m.group(2))
+        if v is None: return m.group(0)
+        return (m.group(1) if str(v).strip() else m.group(1)[:-1] + ' hidden>') + esc(v)
+    out = re.sub(r'(<[^>]*data-t="(\w+)"[^>]*>)[^<]*', text, out)
+    lists = site.get('lists') or {}
+    def rows(m):
+        if m.group(2) not in lists: return m.group(0)
+        return m.group(1) + ''.join('<li><span>%s</span><span>%s</span></li>' % (esc(a), esc(b)) for a, b in lists[m.group(2)]) + m.group(3)
+    out = re.sub(r'(<ul\b[^>]*data-list="(\w+)"[^>]*>).*?(</ul>)', rows, out, flags=re.S)
     return out
+
+def more_texts(texts):
+    """The owner's wording plus two lines worked out from it. site.js does the same."""
+    t = dict(texts)
+    t['hhStart'] = re.sub(r'\s*[ap]\.?m\.?$', '', re.split(r'\s*[–-]\s*', str(t.get('hhTime', '')))[0], flags=re.I)
+    late = str(t.get('hhLate', '')).strip().rstrip('.')
+    t['hhAlso'] = 'and ' + late[0].lower() + late[1:] if late else ''
+    return t
+
+def secret_html(site):
+    """The secret menu as HTML. site.js draws the same thing when the owner's sheet has a newer one."""
+    return ''.join('<h3>%s</h3><ul class="dishes">%s</ul>' % (mesc(g['name']), ''.join(
+        '<li><div class="dish"><span class="name">%s</span>%s<span class="desc">%s</span></div></li>' % (mesc(i['name']), '<span class="extra">%s</span>' % mesc(i['note']) if i.get('note') else '', mesc(i.get('desc', '')))
+        for i in g['items'])) for g in site.get('secret') or [] if g.get('items'))
 
 def mesc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
@@ -177,7 +202,7 @@ def build():
     for folder in ('static', 'editor'):
         for f in sorted(os.listdir(os.path.join(SRC, folder))):
             if f.startswith('.'): continue
-            if folder == 'editor' and f.endswith('.html'): write(f, size_images(read(folder, f)))
+            if folder == 'editor' and f.endswith('.html'): write(f, size_images(read(folder, f)).replace('{{editor.css}}', read('css', 'fluid', '0-tokens.css') + '\n' + read('css', 'fluid', 'editor', 'editor.css')))   # the editor is drawn with the site's own tokens
             else: shutil.copyfile(os.path.join(SRC, folder, f), os.path.join(DIST, f))
 
     site, menu = load_data()
@@ -217,7 +242,7 @@ def build():
                      ('header', h), ('main', main), ('footer', f), ('scripts', '\n'.join(scripts))):
             out = out.replace('{{%s}}' % k, v)
         if not page_css: out = out.replace('<link rel="stylesheet" href="">\n', '')
-        out = out.replace('{{menu.html}}', menu_body).replace('{{menu.jump}}', menu_jump)
+        out = out.replace('{{menu.html}}', menu_body).replace('{{menu.jump}}', menu_jump).replace('{{secret.html}}', secret_html(site))
         out = size_data_images(size_images(place_facts(re.sub(r'\n{3,}', '\n\n', out), site)))
         if page == '404': out = absolute_links(out, base_path)
         write(file, out)
@@ -241,9 +266,10 @@ def usable(facts):
         if not all(h.get('closed') or (mins(h.get('open')) is not None and mins(h.get('close')) is not None) for h in hours): return False
         for g in facts.get('menu', {}).get('groups', []):
             if not (re.match(r'[a-z0-9-]+$', g['id']) and g['name'] and g['items']): return False
-            for it in g['items']:
-                p = it.get('price') or g.get('price')
-                if not it.get('name') or not isinstance(p, (int, float)) or p < 0: return False
+            if not all(it.get('name') for it in g['items']): return False
+        if not all(isinstance(v, str) for v in facts.get('texts', {}).values()): return False
+        if not all(isinstance(r, list) and len(r) == 2 and all(isinstance(c, str) for c in r) for rows in facts.get('lists', {}).values() for r in rows): return False
+        if not all(g.get('name') and all(i.get('name') for i in g['items']) for g in facts.get('secret', [])): return False
         return True
     except (KeyError, TypeError, AttributeError): return False
 
@@ -263,7 +289,8 @@ def load_data():
         if facts and usable(facts):
             site['info'].update({k: facts['info'][k] for k in ('street', 'streetShort', 'city', 'phone')})
             site['links'].update(facts['links']); site['hours'] = facts['hours']
-            if facts.get('pricesChecked'): site['pricesChecked'] = facts['pricesChecked']
+            for key in ('texts', 'lists', 'secret'):      # wording, the two figure lists and the secret menu: only if the sheet sent them
+                if key in facts: site[key] = facts[key]
             groups = facts.get('menu', {}).get('groups')
             if groups:
                 for g in groups:

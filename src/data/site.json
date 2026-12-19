@@ -61,6 +61,117 @@
     "link": "",
     "linkText": ""
   },
+  "texts": {
+    "hhHeading": "Happy hour, twice daily.",
+    "hhTime": "2:30 – 4:30 pm",
+    "hhDeal": "Two dollars off everything but the chips.",
+    "hhLate": "The last hour before close.",
+    "hhLateDeal": "A dollar off, same rule.",
+    "monday": "two-for-one margaritas",
+    "tuesday": "$2.95 tacos all day",
+    "cateringPickup": "$19 a guest",
+    "cateringDropoff": "$22 a guest",
+    "cateringFull": "$25 a guest"
+  },
+  "lists": {
+    "catering": [
+      [
+        "Rice",
+        "$2.50 a head"
+      ],
+      [
+        "Black beans",
+        "$2.50 a head"
+      ],
+      [
+        "Guacamole",
+        "$5 a head"
+      ],
+      [
+        "Queso dip",
+        "$5 a head"
+      ],
+      [
+        "Salad",
+        "$5 a head"
+      ],
+      [
+        "House margarita, 1 litre, six servings",
+        "$50"
+      ]
+    ],
+    "events": [
+      [
+        "Dining room",
+        "25 to 35 guests"
+      ],
+      [
+        "Bar area",
+        "25 to 30 guests"
+      ],
+      [
+        "Covered patio",
+        "30 to 45 guests"
+      ],
+      [
+        "Monday and Wednesday",
+        "$65 a guest"
+      ],
+      [
+        "Thursday to Sunday",
+        "$75 a guest"
+      ]
+    ]
+  },
+  "secret": [
+    {
+      "name": "Tacos",
+      "items": [
+        {
+          "name": "Matcha Style",
+          "desc": "Add Chili Crunch salsa to any of our tacos. Just trust us.",
+          "note": "No charge"
+        },
+        {
+          "name": "Philly Cheesesteak",
+          "desc": "Grilled steak, sautéed white onions, queso cheese dip, chopped tomatoes, chipotle mayo, and cilantro."
+        },
+        {
+          "name": "Korean BBQ",
+          "desc": "Slow braised pork belly tossed in Korean pepper sauce, topped with vinegar marinaded cabbage, pickled onions, honey and cilantro."
+        },
+        {
+          "name": "BBQ Pork",
+          "desc": "Slow braised shredded pork shoulder, Kansas BBQ sauce, shredded cheese, chipotle marinaded cabbage, chopped tomatoes, and cilantro."
+        },
+        {
+          "name": "Buffalo Chicken",
+          "desc": "Shredded slow cooked chicken, Frank’s Buffalo wing sauce, shredded cheese, lettuce, ranch dressing."
+        },
+        {
+          "name": "Los Caliber",
+          "desc": "Classico taco wrapped in a layer of guac and a soft shell tortilla."
+        },
+        {
+          "name": "Double Decker Cotija",
+          "desc": "Twice the fun, two layers of cotija for the cheese layer who can’t say “NO”."
+        }
+      ]
+    },
+    {
+      "name": "Sides",
+      "items": [
+        {
+          "name": "Nopales Salad",
+          "desc": "Pickled cactus, pico de gallo, cotija cheese."
+        },
+        {
+          "name": "Queso Matcha Style",
+          "desc": "A large bowl of our local’s favorite melted cheese with a dollop of awesomeness (Chili Crunch Salsa)."
+        }
+      ]
+    }
+  ],
   "pricesChecked": "13 November 2026",
   "sheet": {
     "api": "https://script.google.com/macros/s/AKfycbxMxfMfIAaj8kuHtsDoU-EqchZTi6jnHmlbEUaMobre6AvdFJjdl7Pqbztgw7hoMVYBKw/exec"

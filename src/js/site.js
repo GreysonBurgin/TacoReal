@@ -88,8 +88,23 @@
     tag.textContent=JSON.stringify(ld).replace(/<\//g,'<\\/');
   }
 
-  function apply(data){ if(!data) return; applyInfo(data); applyHours(data); applyOpenLine(data); applyAnnouncement(data); applySearchFacts(data);
-    if(data.menu&&window.TACO_RENDER_MENU){ window.TACO_RENDER_MENU(data.menu, data.pricesChecked);
+  function applyWords(data){ // wording the owner can change, the two figure lists, the secret menu. build.py writes the same into the HTML.
+    var T=data.texts, L=data.lists||{}, t={}, box=document.querySelector('[data-secret]');
+    if(T){ Object.keys(T).forEach(function(k){ t[k]=T[k]; });
+      t.hhStart=String(t.hhTime||'').split(/\s*[–-]\s*/)[0].replace(/\s*[ap]\.?m\.?$/i,'');
+      var late=String(t.hhLate||'').trim().replace(/\.+$/,''); t.hhAlso=late?'and '+late.charAt(0).toLowerCase()+late.slice(1):'';
+      all('[data-t]').forEach(function(e){ var v=t[e.getAttribute('data-t')]; if(v==null) return; e.textContent=v; e.hidden=!String(v).trim(); }); }
+    all('[data-list]').forEach(function(ul){ var rows=L[ul.getAttribute('data-list')]; if(!rows) return; ul.textContent='';
+      rows.forEach(function(r){ var li=el('li'); li.appendChild(el('span', r[0])); li.appendChild(el('span', r[1])); ul.appendChild(li); }); });
+    if(box&&data.secret){ box.textContent='';
+      data.secret.forEach(function(g){ if(!g.items||!g.items.length) return; box.appendChild(el('h3', g.name)); var ul=el('ul'); ul.className='dishes';
+        g.items.forEach(function(it){ var li=el('li'), d=el('div'), n=el('span', it.name), ds=el('span', it.desc||''); d.className='dish'; n.className='name'; ds.className='desc'; d.appendChild(n);
+          if(it.note){ var x=el('span', it.note); x.className='extra'; d.appendChild(x); } d.appendChild(ds); li.appendChild(d); ul.appendChild(li); });
+        box.appendChild(ul); }); }
+  }
+
+  function apply(data){ if(!data) return; applyInfo(data); applyHours(data); applyOpenLine(data); applyAnnouncement(data); applySearchFacts(data); applyWords(data);
+    if(data.menu&&window.TACO_RENDER_MENU){ window.TACO_RENDER_MENU(data.menu);
       // the menu was redrawn: if the address points at one of its sections, go back to it
       if(location.hash.length>1){ var t; try{ t=document.getElementById(decodeURIComponent(location.hash.slice(1))); }catch(e){} if(t&&t.closest('#menu')&&data!==window.TACO_SITE) t.scrollIntoView({block:'start'}); } } }
   window.TACO_APPLY=apply;

@@ -24,15 +24,26 @@ let failed = 0; const ok = (n, c) => { if (!c) { failed++; console.log('FAIL  ' 
 let d = run(tabs());
 ok('a plain sheet gives a menu and seven days', d && d.menu.groups.length === 2 && d.hours.length === 7);
 ok('section ids come from section names', d.menu.groups[0].id === 'tacos' && d.menu.groups[1].id === 'fork-knife');
-ok('prices with or without a dollar sign are read', d.menu.groups[0].items[0].price === 5.95 && d.menu.groups[1].items[0].price === 11.75);
+ok('no price reaches the page, whatever the sheet holds', JSON.stringify(d.menu).indexOf('price') < 0 && JSON.stringify(d.menu).indexOf('5.95') < 0);
 
 d = run(tabs(t => { t.Menu[1][0] = 'Hidden'; t.Menu[2][0] = 'Hidden'; }));
 ok('every item hidden: the menu is shown as empty, not left as it was', d && d.menu && d.menu.groups.length === 0);
 d = run(tabs(t => { t.Menu = [H.Menu]; }));
 ok('a Menu tab with no rows changes nothing on the page', d && d.menu === undefined);
 
-d = run(tabs(t => { t.Menu[1][4] = '-5.00'; }));
-ok('a negative price is not read as a positive one', d.menu.groups.every(g => g.items.every(i => i.name !== 'Carnitas')));
+d = run(tabs(t => { t.Menu[1][4] = ''; }));
+ok('an item with no price is on the menu: Live or Hidden decides, not the price', d.menu.groups[0].items[0].name === 'Carnitas');
+
+d = run(tabs());
+ok('a sheet without the newer tabs or settings keeps the built-in wording, lists and secret menu', d.texts.hhTime === site.texts.hhTime && JSON.stringify(d.lists) === JSON.stringify(site.lists) && JSON.stringify(d.secret) === JSON.stringify(site.secret));
+d = run(tabs(t => { t.Info.push(['Happy hour time', '3 – 5 pm', ''], ['Late happy hour', '', ''], ['Tuesday special', '$3 tacos', '']); }));
+ok('wording set in the sheet is used', d.texts.hhTime === '3 – 5 pm' && d.texts.tuesday === '$3 tacos' && d.texts.monday === site.texts.monday);
+ok('wording emptied in the sheet is empty on the page, not put back', d.texts.hhLate === '');
+d = run(tabs(t => { t.Lists = [['List', 'Label', 'Figure'], ['Catering add-ons', 'Rice', '$3 a head'], ['Event details', 'Patio', '30 guests'], ['Event details', '', '']]; }));
+ok('the figure lists come from the sheet, in order, without empty rows', JSON.stringify(d.lists) === JSON.stringify({ catering: [['Rice', '$3 a head']], events: [['Patio', '30 guests']] }));
+d = run(tabs(t => { t.Secret = [['Status', 'Group', 'Item', 'Description', 'Note'], ['Live', 'Tacos', 'Philly', 'Steak', ''], ['Hidden', 'Tacos', 'Gone', '', ''], ['Draft', 'Sides', 'Soon', '', ''], ['Live', 'Tacos', 'Matcha', 'Add it', 'No charge']]; }));
+ok('the secret menu: Hidden items stay out, groups keep their order, a note is kept', d.secret[0].name === 'Tacos' && d.secret[0].items.length === 2 && d.secret[0].items[1].note === 'No charge' && !JSON.stringify(d.secret).includes('Gone'));
+ok('a Draft secret item shows in a preview (this test runs as one)', d.secret[1] && d.secret[1].items[0].name === 'Soon');
 
 d = run(tabs(t => { t.Hours[6][2] = '12:00 AM'; t.Hours[5][2] = '1:00 AM'; }));
 ok('midnight closing is kept as the end of the day', d.hours[5].close === '24:00');

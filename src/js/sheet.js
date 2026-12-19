@@ -4,7 +4,9 @@
    ?preview=1 also shows rows marked Draft (and remembers that while you click around); ?preview=0 turns it off. */
 (function(){
   var base=window.TACO_SITE||{}, cfg=base.sheet||{};
-  var KEY='taco-sheet-v1', TABS=['Menu','Sections','Hours','Info'];
+  var KEY='taco-sheet-v2', TABS=['Menu','Sections','Hours','Info','Secret','Lists'], NEEDED=4;   // the last two tabs are newer: a sheet without them changes nothing they cover
+  var TEXTS={ hhHeading:'happy hour heading', hhTime:'happy hour time', hhDeal:'happy hour deal', hhLate:'late happy hour', hhLateDeal:'late happy hour deal', monday:'monday special', tuesday:'tuesday special', cateringPickup:'catering pick-up', cateringDropoff:'catering drop-off', cateringFull:'catering full service' };
+  var LISTS={ catering:'catering add-ons', events:'event details' };
   var q=/[?&]preview=(draft|[01])/.exec(location.search), preview=false, draft=false;
   try{ if(q) sessionStorage.setItem('taco-preview', q[1]); var pv=sessionStorage.getItem('taco-preview'); draft=pv==='draft'; preview=draft||pv==='1'; }catch(e){ draft=!!(q&&q[1]==='draft'); preview=draft||!!(q&&q[1]==='1'); }
 
@@ -25,7 +27,6 @@
     var r=(typeof text==='string'?csv(text):text.slice()), h=(r.shift()||[]).map(function(x){ return String(x).trim().toLowerCase(); });
     return r.map(function(c){ var o={}; h.forEach(function(k,i){ o[k]=(c[i]==null?'':String(c[i])).trim(); }); return o; });
   }
-  function num(v){ v=String(v==null?'':v).trim(); if(!/^\$?\s*\d+(\.\d{1,2})?$/.test(v)) return null; var n=parseFloat(v.replace(/[^0-9.]/g,'')); return isNaN(n)?null:n; }   // a price is a plain positive number; anything else is no price
   function yes(v){ return /^(y|yes|true|x|1)$/i.test(v||''); }
   function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x'; }
   function time24(v){ var m=/^\s*(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*([ap])?\.?m?\.?\s*$/i.exec(v||''); if(!m) return null;
@@ -41,7 +42,12 @@
       mailing:pick('mailing list link',bl.mailing), giftcards:pick('gift cards link',bl.giftcards), catering:pick('catering request link',bl.catering), events:pick('event request link',bl.events) };
     Object.keys(out.links).forEach(function(k){ if(!/^https?:\/\//i.test(out.links[k]||'')) out.links[k]=bl[k]; }); // only real web addresses
     out.announcement={ text:info['announcement']||'', linkText:info['announcement link text']||'', link:/^https?:\/\//i.test(info['announcement link']||'')?info['announcement link']:'' };
-    out.pricesChecked=info['prices last checked']||'';
+    var bt=base.texts||{}; out.texts={}; Object.keys(TEXTS).forEach(function(k){ var v=info[TEXTS[k]]; out.texts[k]=v!=null?v:(bt[k]||''); });   // a setting that is in the sheet is used even when emptied; one that is not there keeps the built-in wording
+    out.lists={}; Object.keys(LISTS).forEach(function(k){ out.lists[k]=t.Lists.length ? t.Lists.filter(function(r){ return (r.list||'').toLowerCase()===LISTS[k]&&(r.label||r.figure); }).map(function(r){ return [r.label, r.figure]; }) : ((base.lists||{})[k]||[]); });
+    if(t.Secret.length){ var sg=[], sby={}; t.Secret.forEach(function(r){ if(!r.item) return; var st=(r.status||'live').toLowerCase(); if(st==='hidden'||(st==='draft'&&!preview)) return;
+        var gk=(r.group||'More').toLowerCase(), g=sby[gk]; if(!g){ g={ name:r.group||'More', items:[] }; sby[gk]=g; sg.push(g); }
+        var it={ name:r.item, desc:r.description||'' }; if(r.note) it.note=r.note; g.items.push(it); }); out.secret=sg; }
+    else if(base.secret) out.secret=base.secret;
 
     var order=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'], byDay={};
     t.Hours.forEach(function(r){ byDay[(r.day||'').toLowerCase()]=r; });
@@ -51,19 +57,18 @@
 
     var secs=[], byName={};
     t.Sections.forEach(function(r){ if(!r.section) return; var s={ id:slug(r.section), name:r['heading on the site']||r.section, items:[] };
-      var p=num(r['price for every item']); if(p) s.price=p; if(yes(r['in the quick links'])) s.nav=s.name; if(/^compact$/i.test(r.layout)) s.compact=true; if(r['note under the section']) s.note=r['note under the section'];
+      if(yes(r['in the quick links'])) s.nav=s.name; if(/^compact$/i.test(r.layout)) s.compact=true; if(r['note under the section']) s.note=r['note under the section'];
       byName[r.section.toLowerCase()]=s; secs.push(s); });
     t.Menu.forEach(function(r){ if(!r.item) return; var st=(r.status||'live').toLowerCase();
       if(st==='hidden'||(st==='draft'&&!preview)) return;
       var key=(r.section||'More').toLowerCase(), s=byName[key];
       if(!s){ s={ id:slug(r.section||'More'), name:r.section||'More', items:[] }; byName[key]=s; secs.push(s); }
-      var it={ id:s.id+'-'+slug(r.item), name:r.item, desc:r.description||'' }, p=num(r.price);
-      if(p) it.price=p; if(yes(r['starts at'])) it.from=true; if(st==='sold out') it.soldOut=true;
+      var it={ id:s.id+'-'+slug(r.item), name:r.item, desc:r.description||'' };   // no price is read: prices live on Toast
+      if(st==='sold out') it.soldOut=true;
       var tags=(r.note||'').split(';').map(function(x){ return x.trim(); }).filter(Boolean); if(st==='draft') tags.push('Draft, not public'); if(tags.length) it.tags=tags;
       s.items.push(it); });
     secs=secs.filter(function(s){ return s.items.length; });
-    secs.forEach(function(s){ s.items=s.items.filter(function(it){ return it.price||s.price; }); var n=s.items.length; if(!s.compact&&n<=3&&n%2===1) s.items[n-1].solo=true; });
-    secs=secs.filter(function(s){ return s.items.length; });
+    secs.forEach(function(s){ var n=s.items.length; if(!s.compact&&n<=3&&n%2===1) s.items[n-1].solo=true; });
     var seen={}; secs.forEach(function(s){ var id=s.id, n=2; while(seen[id]) id=s.id+'-'+(n++); seen[id]=1; s.id=id; });   // two sections never share an id
     if(secs.length||t.Menu.length) out.menu={ groups:secs };   // an emptied menu is shown as empty; a sheet with no Menu rows at all changes nothing
     return out;
@@ -86,7 +91,7 @@
   var src=cfg.api||cfg.id||cfg.base, saved=stored(KEY); if(saved&&saved.id===src&&!preview&&saved.at&&Date.now()-saved.at<WEEK){ try{ show(saved.data); }catch(e){} }
   var load = cfg.api
     ? fetch(cfg.api+(cfg.api.indexOf('?')<0?'?':'&')+'action=read', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('editor '+r.status); return r.json(); }).then(function(j){ if(!j||!j.tabs) throw new Error('editor sent no data'); return tables(j.tabs); })
-    : Promise.all(TABS.map(function(tab){ return fetch(url(tab), {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(tab+' '+r.status); return r.text(); }); })).then(function(texts){ var o={}; TABS.forEach(function(tab,i){ o[tab]=csv(texts[i]); }); return tables(o); });
+    : Promise.all(TABS.map(function(tab, n){ return fetch(url(tab), {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(tab+' '+r.status); return r.text(); }).catch(function(e){ if(n<NEEDED) throw e; return ''; }); })).then(function(texts){ var o={}; TABS.forEach(function(tab,i){ o[tab]=csv(texts[i]); }); return tables(o); });
   load.then(function(t){ var data=build(t); show(data); badge();
       if(!preview){ try{ localStorage.setItem(KEY, JSON.stringify({ id:src, at:Date.now(), data:data })); }catch(e){} } })
     .catch(function(e){ if(window.console) console.warn('T/aco editor data not read, keeping the built-in facts:', e.message); });

@@ -4,7 +4,6 @@
       "id": "tacos",
       "nav": "Tacos",
       "name": "Tacos",
-      "price": 5.95,
       "items": [
         {
           "id": "tacos-carnitas",
@@ -66,7 +65,6 @@
     {
       "id": "specialty-tacos",
       "name": "Specialty Tacos",
-      "price": 6.5,
       "items": [
         {
           "id": "specialty-tacos-asada",
@@ -141,31 +139,26 @@
         {
           "id": "street-tacos-and-such-chicken-street-taco",
           "name": "Chicken Street Taco",
-          "price": 5,
           "desc": "Shredded tinga, salsa fresca, raw red onion, cilantro."
         },
         {
           "id": "street-tacos-and-such-pork-street-taco",
           "name": "Pork Street Taco",
-          "price": 5,
           "desc": "Shredded pork shoulder, piña salsa, raw red onion, cilantro."
         },
         {
           "id": "street-tacos-and-such-beandito",
           "name": "Beandito",
-          "price": 5,
           "desc": "Slow-cooked black beans, sautéed white onions, cotija."
         },
         {
           "id": "street-tacos-and-such-los-caliber",
           "name": "Los Caliber",
-          "price": 4.95,
           "desc": "A hard-shell Classico with a layer of guac, wrapped in a soft corn tortilla."
         },
         {
           "id": "street-tacos-and-such-birria",
           "name": "Birria",
-          "price": 14,
           "desc": "",
           "tags": [
             "Mondays only"
@@ -184,45 +177,36 @@
         {
           "id": "starters-chips",
           "name": "Chips",
-          "price": 2.75,
           "desc": "House chips, cooked to order, lime and salt."
         },
         {
           "id": "starters-salsa-trio",
           "name": "Salsa Trio",
-          "price": 3.25,
           "desc": "Pick three: mild, fresca, pineapple pepper, chipotle, roasted verde, habañero, pico de gallo."
         },
         {
           "id": "starters-single-salsa",
           "name": "Single Salsa",
-          "price": 1.25,
           "desc": "Pick one."
         },
         {
           "id": "starters-guacamole",
           "name": "Guacamole",
-          "price": 4.75,
-          "from": true,
           "desc": "Avocado, onion, garlic, cilantro."
         },
         {
           "id": "starters-queso-authentico",
           "name": "Queso Authentico",
-          "price": 4.25,
-          "from": true,
           "desc": "Cheese, jalapeño, red onion, garlic, pico de gallo."
         },
         {
           "id": "starters-side-of-nopales",
           "name": "Side of Nopales",
-          "price": 5,
           "desc": "Seasoned steamed cactus salad."
         },
         {
           "id": "starters-frijoles",
           "name": "Frijoles",
-          "price": 4.5,
           "desc": "Black beans.",
           "tags": [
             "Vegan"
@@ -231,7 +215,6 @@
         {
           "id": "starters-rice",
           "name": "Rice",
-          "price": 3.5,
           "desc": "White rice, cilantro, white onion."
         }
       ]
@@ -244,7 +227,6 @@
         {
           "id": "fork-knife-quesadilla",
           "name": "Quesadilla",
-          "price": 11.75,
           "desc": "A 14-inch flour tortilla, melted Oaxaca and cheddar, mango vinaigrette coleslaw, sour cream.",
           "solo": true
         }
@@ -258,19 +240,16 @@
         {
           "id": "dessert-churros",
           "name": "Churros",
-          "price": 4.75,
           "desc": "Fried pastry dough, cinnamon sugar."
         },
         {
           "id": "dessert-sopapillas",
           "name": "Sopapillas",
-          "price": 4.75,
           "desc": "Puff pastry, cinnamon, honey."
         },
         {
           "id": "dessert-cinnamon-chips",
           "name": "Cinnamon Chips",
-          "price": 3.5,
           "desc": "Corn chips, cinnamon sugar, fresh honey.",
           "tags": [
             "Gluten free"
@@ -287,49 +266,41 @@
         {
           "id": "kids-cheese-taco",
           "name": "Cheese Taco",
-          "price": 3.5,
           "desc": ""
         },
         {
           "id": "kids-bean-cheese-taco",
           "name": "Bean & Cheese Taco",
-          "price": 3.5,
           "desc": ""
         },
         {
           "id": "kids-chicken-tinga-cheese-taco",
           "name": "Chicken Tinga & Cheese Taco",
-          "price": 3.5,
           "desc": ""
         },
         {
           "id": "kids-carne-asada-cheese-taco",
           "name": "Carne Asada & Cheese Taco",
-          "price": 3.5,
           "desc": ""
         },
         {
           "id": "kids-bean-cheese-quesadilla",
           "name": "Bean & Cheese Quesadilla",
-          "price": 3.5,
           "desc": ""
         },
         {
           "id": "kids-cheese-quesadilla",
           "name": "Cheese Quesadilla",
-          "price": 4.75,
           "desc": ""
         },
         {
           "id": "kids-chicken-tinga-cheese-quesadilla",
           "name": "Chicken Tinga & Cheese Quesadilla",
-          "price": 4.75,
           "desc": ""
         },
         {
           "id": "kids-carne-asada-cheese-quesadilla",
           "name": "Carne Asada & Cheese Quesadilla",
-          "price": 4.75,
           "desc": ""
         }
       ]
@@ -338,7 +309,6 @@
       "id": "drinks",
       "nav": "Drinks",
       "name": "Drinks",
-      "price": 4.75,
       "compact": true,
       "items": [
         {
@@ -396,7 +366,6 @@
         {
           "id": "drinks-waters-marg",
           "name": "Waters Marg",
-          "price": 5.75,
           "tags": [
             "No alcohol"
           ]
@@ -406,7 +375,6 @@
     {
       "id": "kids-drinks",
       "name": "Kids’ drinks",
-      "price": 3,
       "compact": true,
       "note": "Margaritas, beer and the rest of the bar are poured in the room. Margs on the run go home by the litre.",
       "items": [
