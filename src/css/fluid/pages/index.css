@@ -1,0 +1,138 @@
+/* Home. Four stops down the page, each marked with a time on the slash:
+   the hero (two photographs cut at the slash, the quote in the gap), "Taste the difference" beside the cilantro drop,
+   the four doors, and the address with hours, reservations and the front door at night.
+   Phones stack each stop. From medium the hero and the cilantro drop are drawn in proportion to the window. */
+
+/* 1. hero */
+.hero { position: relative; display: flex; flex-direction: column; }
+.hero .ph { position: relative; width: 100%; }
+.hero .left { order: 1; height: 18.75rem; background: url("flatlay.webp") 45% 60% / cover no-repeat; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+.hero .right { order: 4; height: 15rem; background: url("family.webp") 50% 48% / cover no-repeat; clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }
+.hero .quote { order: 2; margin: 0; font: 400 var(--t-h2)/1.1 var(--display); text-align: center; background: var(--surface); padding: var(--s-5) var(--s-5) var(--s-3); }
+.hero .start { order: 3; display: flex; flex-direction: column; align-items: center; gap: var(--s-3); padding: 0 var(--s-5) var(--s-6); }
+.hero .meta { margin: 0; font-size: var(--t-small); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-muted); }
+.hero .l, .hero .r { position: absolute; z-index: 5; margin: 0; font: 400 var(--t-lead)/1.1 var(--display); color: var(--surface); text-shadow: 0 0.0625rem 0.1875rem var(--wash-light); }
+.hero .l span, .hero .r span { display: block; }
+.hero .l { left: var(--s-4); top: var(--s-4); isolation: isolate; }
+/* a dark wash in the corner of the photograph, so the label reads over the pale plate (4.5:1) */
+.hero .l::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--s-4)); top: calc(-1 * var(--s-4)); width: min(35rem, 100vw); height: clamp(10.625rem, 9.4163rem + 4.9587vw, 14.375rem); background: radial-gradient(farthest-side at 0 0, var(--wash) 0, var(--wash) 58%, transparent 100%); pointer-events: none; }
+.hero .r { right: var(--s-4); bottom: var(--s-4); text-align: right; }
+@media (min-width: 48em) {
+  .hero { display: block; aspect-ratio: 16 / 10; max-height: 55.5rem; }
+  .hero .ph { position: absolute; top: 0; }
+  .hero .left { left: 0; width: 62.5%; height: 100%; clip-path: polygon(0 0, 100% 0, 65.5% 100%, 0 100%); }
+  .hero .right { left: 49.625%; width: 50.375%; height: 72.97%; clip-path: polygon(31.27% 0, 100% 0, 100% 100%, 0 100%); }
+  .hero .quote { position: absolute; left: 50%; top: 44.6%; transform: translateX(-50%); white-space: nowrap; line-height: 1.2; padding: 0.55em 1.6em 0.6em 1.5em; clip-path: polygon(1em 0, 100% 0, calc(100% - 1em) 100%, 0 100%); }
+  .hero .start { position: absolute; left: 52.5%; top: 77.3%; align-items: flex-start; padding: 0; }
+  .hero .l { left: 3%; top: 3.8%; }
+  .hero .l::before { left: calc(-1 * 3vw); top: calc(-1 * 1.75vw); }
+  .hero .r { right: 3.5%; top: 6%; bottom: auto; }
+}
+@media (min-width: 80em) {
+  .hero { aspect-ratio: 1600 / 740; }
+  .hero .start { flex-direction: row; align-items: center; gap: var(--s-6); }
+  .hero .meta { order: 2; }
+  .hero .r { top: 54%; }
+}
+
+/* the marks: each stop's kicker is a time, and on a wide screen it is drawn out into the margin on the slash */
+.mark { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin: 0 0 var(--s-4); font: 400 var(--t-h3)/1 var(--display); }
+.mark svg { height: 0.85em; width: auto; flex: none; }
+.mark .offset { fill: var(--sage); }
+.mark .face { fill: var(--ink); stroke: var(--surface); stroke-width: 3; }
+.mark small { font: 500 var(--t-small)/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); }
+@media (min-width: 80em) {
+  .mark::before { content: ""; position: absolute; right: 100%; margin-right: var(--s-3); width: calc(var(--gutter) * 0.375); height: var(--hair); background: var(--ink); }
+  .mark svg { position: absolute; left: calc(var(--gutter) * -0.6); top: 50%; transform: translateY(-50%); }
+}
+
+/* 2. taste the difference: paper, the cilantro drop cut at the slash's angle */
+.open { position: relative; z-index: 2; background: var(--surface); }
+.open-text { padding: var(--s-7) var(--s-5) 0 var(--gutter); }
+.open h2 { font: 400 var(--t-h2)/1 var(--display); margin: 0 0 var(--s-4); max-width: 27.5rem; }
+.open .lede { font-size: var(--t-lead); line-height: 1.5; margin: 0 0 var(--s-5); max-width: 26.25rem; }
+.open .row { gap: var(--s-2); }
+.hh { margin-top: var(--s-7); max-width: 27.5rem; scroll-margin-top: calc(var(--bar) + var(--s-7)); }
+.hh h3 { font: 400 var(--t-h3)/1.05 var(--display); margin: 0 0 var(--s-3); }
+.hh p:not(.mark) { line-height: 1.5; margin: 0 0 var(--s-2); color: var(--ink-muted); }
+.hh p b { font-weight: 500; color: var(--ink); }
+.hh .more { margin-top: var(--s-3); font-size: var(--t-small); }
+.cuts { position: relative; margin-top: var(--s-6); }
+.cut-a { height: 21.25rem; background: url("cilantro.webp") 50% 30% / cover no-repeat; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+.cut-b, .leaves { display: none; }
+@media (min-width: 48em) {
+  .open { display: grid; grid-template-columns: 40% 1fr; align-items: start; }
+  .open-text { padding: 31.25% 0 0 var(--gutter); }
+  .hh { margin-top: 28%; }
+  .cuts { aspect-ratio: 960 / 1080; margin: 4.17% 0 -8.33%; }
+  .cut { position: absolute; inset: 0; height: auto; background: url("cilantro.webp") 0 32.8% / 100% auto no-repeat; }
+  .cut-a { clip-path: polygon(31.04% 0, 100% 0, 100% 59.26%, 0 59.26%); }
+  .cut-b { display: block; clip-path: polygon(14.06% 65.74%, 100% 65.74%, 100% 100%, 0 100%); }
+  .leaves { display: block; position: absolute; left: 32.6%; top: 46.02%; width: 20.94%; filter: drop-shadow(0 0.25rem 0.3125rem var(--wash-light)); }
+}
+
+/* 3. the doors */
+.doors { position: relative; z-index: 1; padding: var(--s-8) var(--gutter) calc(var(--s-7) + var(--s-4)); border-top: var(--hair) solid var(--line); }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); margin: 0 0 var(--s-7); }
+.kicker .mark { margin: 0; }
+.kicker .to { display: none; flex: none; width: 7.5rem; height: var(--hair); background: var(--ink); }
+.doors h2 { flex-basis: 100%; font: 400 var(--t-h3)/1 var(--display); margin: 0; }
+.doors .grid { display: grid; grid-template-columns: 1fr; gap: var(--s-7); }
+.door { position: relative; display: grid; gap: var(--s-4); text-decoration: none; color: var(--ink); }
+.door h3 { font: 400 var(--t-h4)/1.1 var(--display); margin: 0 0 var(--s-2); }
+.door p { line-height: 1.5; margin: 0 0 var(--s-2); color: var(--ink-muted); }
+.door .go { display: inline-block; font-weight: 500; border-bottom: var(--rule) solid var(--action); padding-bottom: var(--s-1); transition: transform 0.35s cubic-bezier(.2,.7,.2,1); }
+.door .frame { position: relative; order: -1; height: clamp(13.75rem, 12.1384rem + 6.6116vw, 18.75rem); overflow: hidden; }
+.door .pic { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.6s cubic-bezier(.2,.7,.2,1); transform-origin: 60% 60%; }
+.pic-menu { background-image: url("salsas.webp"); } .pic-secret { background-image: url("taco-hand.webp"); } .pic-events { background-image: url("bar.webp"); } .pic-about { background-image: url("marg.webp"); }
+.door .frame::before { content: ""; position: absolute; inset: 0; z-index: 2; box-shadow: inset 0 0 0 var(--hair) var(--hair-on-dark); pointer-events: none; }
+.door .handle { position: absolute; right: var(--s-5); top: 50%; z-index: 3; height: 2.125rem; width: 1.375rem; transform: translateY(-50%); opacity: 0; transition: opacity 0.35s, transform 0.6s cubic-bezier(.2,.7,.2,1); }
+.door .handle .face { fill: var(--surface); stroke: var(--ink); stroke-width: 3; }
+.door .handle .offset { fill: var(--sage); }
+.door:hover .pic, .door:focus-visible .pic { transform: scale(1.04); }
+.door:hover .handle, .door:focus-visible .handle { opacity: 1; transform: translateY(-50%) translateX(-0.375rem); }
+.door:hover .go, .door:focus-visible .go { transform: translateX(0.375rem); }
+.door:focus-visible { outline-offset: 0.375rem; }
+@media (min-width: 48em) {
+  .kicker .to { display: block; }
+  .doors h2 { flex-basis: auto; }
+  .doors .grid { grid-template-columns: 1fr 1fr; gap: var(--s-8) calc(var(--s-7) + var(--s-2)); }
+}
+
+/* 4. the address, enormous; the hours; reservations; the front door at night */
+#location { position: relative; z-index: 1; background: var(--surface); border-top: var(--hair) solid var(--line); padding-top: var(--s-7); }
+#location .sk { width: 11.875rem; margin: 0 auto var(--s-3); }
+#location .sk img { width: 100%; display: block; }
+#location h2 { font: 400 var(--t-hero)/0.95 var(--display); margin: 0; padding: 0 var(--s-5) 0 var(--gutter); }
+.facts { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); margin: var(--s-5) 0 var(--s-6); padding: 0 var(--s-5) 0 var(--gutter); font-size: var(--t-lead); }
+.facts .dot { display: inline-block; width: 0.875rem; height: 0.875rem; margin-right: var(--s-3); vertical-align: -0.0625rem; background: var(--focus); border-radius: 0.1875rem; }
+.facts .sl { display: none; height: 1rem; }
+.facts a { color: var(--ink); }
+.facts .btn { min-height: 2.75rem; padding: var(--s-2) var(--s-4); font-size: var(--t-small); color: var(--surface); }
+#location .hours { display: grid; grid-template-columns: 1fr; gap: var(--s-5); text-align: center; margin: 0 var(--gutter) var(--s-7); padding-top: var(--s-6); border-top: var(--hair) solid var(--ink); }
+#location .hours dt { font-size: var(--t-small); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--s-2); }
+#location .hours dd { margin: 0; font: 400 var(--t-h2)/1.05 var(--display); }
+#location .hours dd.also { font: 400 var(--t-small)/1.4 var(--sans); color: var(--ink-muted); margin-top: var(--s-2); }
+.reserve { text-align: center; margin: 0 var(--gutter) var(--s-7); padding-top: var(--s-6); border-top: var(--hair) solid var(--line); scroll-margin-top: calc(var(--bar) + var(--s-5)); }
+.reserve h3 { font: 400 var(--t-h3)/1 var(--display); margin: 0 0 var(--s-4); }
+.reserve p { margin: 0; }
+.reserve a { color: var(--ink); display: inline-block; padding-block: var(--s-1); }
+.street { display: block; position: relative; width: min(100%, var(--w-wide)); margin: 0 auto; color: var(--surface); text-decoration: none; }
+.street img { display: block; width: 100%; height: auto; }
+.street::after { content: ""; position: absolute; inset: 0; background: var(--wash-light); opacity: 0.62; transition: opacity 0.2s ease; }
+.street:hover::after, .street:focus-visible::after { opacity: 1; }
+.street .ig { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-3); text-shadow: 0 0.0625rem 0.75rem var(--wash); }
+/* the words sit on a soft dark pool so they read against the lit doorway (4.5:1 for the line, 3:1 for the handle) */
+.street .ig::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(56.25rem, 97%); height: clamp(11.875rem, 9.0548rem + 11.5702vw, 20.625rem); transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--wash) 0, var(--wash) 62%, transparent 100%); }
+.street .ig b { font: 400 var(--t-display)/1 var(--display); }
+.street .ig > span { font-size: var(--t-lead); font-weight: 500; border-bottom: var(--rule) solid var(--surface); padding-bottom: var(--s-1); }
+@media (min-width: 48em) {
+  .facts { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); }
+  #location .hours { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-6) var(--s-8); }
+  .street { margin-bottom: var(--s-8); }
+}
+@media (min-width: 80em) {
+  #location .sk { position: absolute; right: var(--gutter-bar); top: var(--s-6); width: clamp(11.875rem, 9.6591rem + 9.0909vw, 18.75rem); margin: 0; }
+  .facts .sl { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .door .pic, .door .handle, .door .go, .street::after { transition: none; } .door:hover .pic { transform: none; } }

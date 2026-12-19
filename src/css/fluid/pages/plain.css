@@ -1,0 +1,11 @@
+/* Plain text pages: Privacy, and the page for an address that is not here. */
+.plain { padding: var(--s-8) var(--gutter) calc(var(--s-8) + var(--s-5)); max-width: var(--w-narrow); }
+.plain .eyebrow { margin-bottom: var(--s-5); }
+.plain h1 { font: 400 var(--t-display)/1 var(--display); margin: 0 0 var(--s-6); }
+.plain h2 { font: 500 var(--t-h4)/1.2 var(--sans); margin: var(--s-7) 0 var(--s-3); }
+.plain p:not(.eyebrow), .plain li { font-size: var(--t-lead); line-height: 1.6; max-width: var(--w-text); }
+.plain p:not(.eyebrow) { margin: 0 0 var(--s-4); }
+.plain ul { padding-left: 1.2em; margin: 0; }
+.plain li { margin: 0 0 var(--s-2); }
+.plain a:not(.btn) { color: var(--ink); text-underline-offset: 0.2em; }
+.plain .row { margin-top: var(--s-6); }

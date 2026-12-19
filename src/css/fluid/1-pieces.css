@@ -29,7 +29,7 @@ a.link { color: var(--ink); text-decoration: underline; text-decoration-thicknes
 a.link:hover { text-decoration-thickness: var(--rule); }
 
 /* buttons: one shape, three roles, each at least 44 px tall */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 2.75rem; padding: var(--s-3) var(--s-5); font: 500 var(--t-body)/1.2 var(--sans); text-decoration: none; cursor: pointer; background: var(--action); color: var(--on-action); border: var(--rule) solid var(--action); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 2.75rem; padding: var(--s-3) var(--s-5); font: 500 var(--t-body)/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; background: var(--action); color: var(--on-action); border: var(--rule) solid var(--action); }
 .btn.secondary { background: transparent; color: var(--ink); border-color: var(--ink-muted); }
 .btn.dark { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .btn:hover { filter: brightness(1.08); }

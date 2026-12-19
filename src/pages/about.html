@@ -1,4 +1,5 @@
 <!-- title: Famous for Something — About T/aco -->
+<!-- frame: fluid -->
 <!-- description: Famous for something. About T/aco, a taqueria on Walnut Street in Boulder since 2012. -->
   <main id="main">
     <section class="open" aria-labelledby="t">
@@ -11,7 +12,7 @@
     </section>
 
     <section class="uncover" aria-labelledby="k">
-<article class="sheet menu">
+<article class="card-sheet">
   <header class="mhead">
     <img src="logo-rgba.webp" alt="T/aco">
     <p class="tag">Boulder’s Original Taqueria</p>
@@ -98,7 +99,7 @@
   (function(){
     var plate=document.getElementById('plate'), ds=[].slice.call(document.querySelectorAll('.dish'));
     var home=plate.parentNode, after=plate.nextSibling, cur;
-    function place(){ if(!cur) return; if(document.documentElement.classList.contains('m')){ if(plate.parentNode!==cur.parentNode){ var t=cur.getBoundingClientRect().top; cur.parentNode.appendChild(plate); scrollBy(0, cur.getBoundingClientRect().top-t); } } else if(plate.parentNode!==home){ home.insertBefore(plate, after); } }
+    function place(){ if(!cur) return; if(!matchMedia('(min-width: 48em)').matches){ if(plate.parentNode!==cur.parentNode){ var t=cur.getBoundingClientRect().top; cur.parentNode.appendChild(plate); scrollBy(0, cur.getBoundingClientRect().top-t); } } else if(plate.parentNode!==home){ home.insertBefore(plate, after); } }
     addEventListener('resize', place);
     function serve(b){ cur=b; ds.forEach(function(d){ d.setAttribute('aria-pressed', String(d===b)); }); place();
       plate.innerHTML=''; JSON.parse(b.dataset.imgs).forEach(function(p){ var i=new Image(); if(p[2]){ i.width=p[2]; i.height=p[3]; } i.src=p[0]; i.alt=p[1]; plate.appendChild(i); }); }
