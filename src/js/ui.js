@@ -21,7 +21,7 @@
   var b=document.createElement('button'); b.type='button'; b.className='navtog'; b.setAttribute('aria-controls',nav.id); b.setAttribute('aria-expanded','false'); b.textContent='Menu';
   hd.insertBefore(b, nav);
   var wide=window.matchMedia?matchMedia('(min-width: 80em)'):null;
-  function folded(){ return H.classList.contains('m')||(document.body.classList.contains('fluid')&&!(wide&&wide.matches)); }
+  function folded(){ return !(wide&&wide.matches); }
   function set(o){ hd.classList.toggle('nav-open',o); b.setAttribute('aria-expanded',String(o)); b.textContent=o?'Close':'Menu'; }
   b.addEventListener('click', function(){ set(!hd.classList.contains('nav-open')); });
   nav.addEventListener('click', function(e){ if(e.target.closest('a')) set(false); });

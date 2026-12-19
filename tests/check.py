@@ -87,12 +87,12 @@ for path in css_files(FLUID):
         check('var(--t-' in short or short.strip() == 'inherit', '%s: font %s does not use a step of the type scale' % (name, short.strip()))
     for q in re.findall(r'@media\s*([^{]+)', css): check(q.strip() in BREAKS, '%s: @media %s is not one of the named breakpoints' % (name, q.strip()))
     check('html.m' not in css and 'zoom' not in css, '%s: the old phone switch or zoom is used' % name)
-fluid_pages = [p for p in pages if build.front(build.read('pages', p + '.html'))[0].get('frame') == 'fluid']
-for p in fluid_pages:
+check(not [f for f in os.listdir(os.path.join(build.SRC, 'css')) if f.endswith('.css')] and not os.path.exists(os.path.join(DIST, 'site.css')), 'a stylesheet exists outside src/css/fluid: the old system is back')
+for p in pages:
     built = open(os.path.join(DIST, p + '.html'), encoding='utf-8').read()
     check(' style="' not in built, '%s.html: an inline style is left in a rebuilt page' % p)
     check('fluid.css' in built and 'site.css' not in built and '.style.zoom' not in built, '%s.html: a rebuilt page still loads the old frame' % p)
-print('Rebuilt on the tokens: %d of %d pages (%s).' % (len(fluid_pages), len(pages), ', '.join(fluid_pages) or 'none'))
+print('On the tokens: all %d pages.' % len(pages))
 gs = open(os.path.join(ROOT, 'setup', 'editor-backend.gs'), encoding='utf-8').read()
 check("var PASSCODE = 'change-me-before-deploying';" in gs, 'setup/editor-backend.gs: a real passcode must never be saved in the repository')
 for t in ('backend.test.js', 'sheet.test.js'):
