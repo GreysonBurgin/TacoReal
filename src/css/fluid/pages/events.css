@@ -1,0 +1,52 @@
+/* Private Events. The room empties into people: the room set and empty, cut at the slash's angle beside the title;
+   then four photographs, each with a line over a wash; how it works on paper; and the ask on a sheet over the bar. */
+.act1 { background: var(--surface); }
+.act1 .words { padding: var(--s-7) var(--s-5) var(--s-7) var(--gutter); }
+.act1 .eyebrow { margin-bottom: var(--s-5); }
+.act1 h1 { font: 400 var(--t-h3)/1.35 var(--sans); margin: 0 0 var(--s-5); max-width: 27.5rem; }
+.act1 h1 em { display: block; font: 400 var(--t-h2)/1 var(--display); font-style: normal; margin-bottom: var(--s-2); }
+.act1 h1 br { display: none; }
+.act1 .words p:not(.eyebrow) { line-height: 1.55; color: var(--ink-muted); margin: 0 0 var(--s-6); max-width: 26.25rem; }
+.act1 .room { position: relative; height: 17.5rem; background: url("room-set.webp") 62% 58% / cover no-repeat; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
+.count { display: none; position: absolute; right: var(--gutter-bar); bottom: var(--s-7); margin: 0; font: 400 var(--t-lead)/1 var(--display); color: var(--surface); text-shadow: 0 0.0625rem 0.125rem var(--wash-deep), 0 0 0.875rem var(--wash); }
+@media (min-width: 48em) {
+  .act1 { display: grid; grid-template-columns: minmax(22rem, 40%) 1fr; min-height: clamp(27.5rem, 21.0537rem + 26.4463vw, 47.5rem); }
+  .act1 .words { align-self: center; padding-right: 0; }
+  .act1 .room { height: auto; clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%); }
+  .count { display: block; }
+}
+
+.act { position: relative; min-height: clamp(27.5rem, 23.4711rem + 16.5289vw, 40rem); display: flex; align-items: flex-end; background-size: cover; background-position: center; color: var(--surface); }
+.act::before, .close::before { content: ""; position: absolute; inset: 0; }
+.act::before { background: linear-gradient(to top, var(--wash-deep), transparent 55%); }
+.act2 { background-image: url("family.webp"); }
+.patio { background-image: url("patio-sails.webp"); background-position: center 70%; }
+.act3 { background-image: url("marg.webp"); background-position: center 48%; }
+.act4 { background-image: url("bar.webp"); }
+.act .copy { position: relative; padding: var(--s-8) var(--s-5) var(--s-7) var(--gutter); max-width: calc(40rem + var(--gutter)); }
+.act .copy h2 { font: 400 var(--t-h2)/1.05 var(--display); text-wrap: balance; margin: 0 0 var(--s-3); }
+.act .copy p { line-height: 1.5; margin: 0; max-width: 46ch; }
+@media (min-width: 48em) {
+  .patio { justify-content: flex-end; }
+  .patio .copy { text-align: right; padding-left: var(--s-5); margin-right: 30%; max-width: 37.5rem; }
+  .patio .copy p { margin-left: auto; }
+}
+
+.paper { padding: var(--s-8) var(--gutter); display: grid; gap: var(--s-6); align-items: start; }
+.paper h2 { font: 400 var(--t-h2)/1.1 var(--display); margin: 0 0 var(--s-4); }
+.paper p { line-height: 1.55; margin: 0 0 var(--s-4); max-width: 54ch; }
+.paper ul { list-style: none; padding: 0; margin: 0; }
+.paper li { padding: var(--s-4) 0; border-top: var(--hair) solid var(--line); display: flex; justify-content: space-between; gap: var(--s-4); }
+.paper li:last-child { border-bottom: var(--hair) solid var(--line); }
+.paper li span:last-child { color: var(--ink-muted); white-space: nowrap; }
+.paper .fine { margin: var(--s-4) 0 0; }
+@media (min-width: 48em) { .paper { grid-template-columns: 1fr 1fr; gap: calc(var(--s-7) + var(--s-2)); } }
+
+.close { position: relative; background: url("bar.webp") center / cover no-repeat; padding: calc(var(--s-8) + var(--s-5)) 0; }
+.close::before { background: var(--wash); }
+.close .sheet { position: relative; width: min(100% - 2 * var(--s-4), var(--w-sheet)); margin-inline: auto; background: var(--surface); padding: calc(var(--s-7) + var(--s-2)) var(--gutter-bar); text-align: center; }
+.close h2 { font: 400 var(--t-h2)/1.1 var(--display); margin: 0 0 var(--s-4); }
+.close p { line-height: 1.55; margin: 0 0 var(--s-6); }
+.close .row { justify-content: center; }
+.close .btn { flex: 1 1 100%; }
+@media (min-width: 48em) { .close .btn { flex: 0 1 auto; } }

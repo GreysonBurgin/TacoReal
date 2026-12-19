@@ -111,27 +111,6 @@ html.m .p-catering .fine { font-size: 15px; }
 html.m .p-catering .close { padding: 28px 20px 40px; flex-wrap: wrap; gap: 10px 14px; font-size: 17px; }
 
 /* ---------- Private Events ---------- */
-html.m .p-events .act1 { display: block; height: auto; }
-html.m .p-events .act1 .text { padding: 36px 20px 32px; }
-html.m .p-events .act1 h1 { font-size: 22px; max-width: none; }
-html.m .p-events .act1 h1 em { font-size: 36px; display: block; margin-bottom: 10px; }
-html.m .p-events .act1 h1 br { display: none; }
-html.m .p-events .act1 p { font-size: 17px; max-width: none; }
-html.m .p-events .act1 .room { height: 280px; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
-html.m .p-events .count { display: none; }
-html.m .p-events .act { height: 440px; }
-html.m .p-events .act .copy, html.m .p-events .act .copy.right, html.m .p-events .act .copy.rip { left: 20px; right: 20px; bottom: 26px; width: auto; text-align: left; }
-html.m .p-events .act .copy p { margin-left: 0; font-size: 17px; }
-html.m .p-events .act .copy h2 { font-size: 30px; }
-html.m .p-events .paper { grid-template-columns: 1fr; gap: 28px; padding: 44px 20px; }
-html.m .p-events .paper h2 { font-size: 30px; }
-html.m .p-events .paper p, html.m .p-events .paper li { font-size: 17px; }
-html.m .p-events .paper li { gap: 14px; }
-html.m .p-events .close { padding: 44px 16px; }
-html.m .p-events .sheet { width: auto; padding: 36px 22px 40px; }
-html.m .p-events .sheet h2 { font-size: 32px; }
-html.m .p-events .sheet .btn { display: block; }
-html.m .p-events .sheet .btn.secondary { margin: 12px 0 0; }
 
 /* ---------- Famous for Something: the doors stand either side of the line, no scroll animation ---------- */
 html.m .p-about .open { height: auto; grid-template-columns: 1fr 1fr; align-items: stretch; }
