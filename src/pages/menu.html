@@ -28,27 +28,25 @@
 (function(){
   var $=function(i){return document.getElementById(i);};
   var SL='<svg class="sl" viewBox="-4 -4 108 166" aria-hidden="true"><polygon class="offset" points="75,5 96,5 26,157 5,157"/><polygon class="face" points="70,0 91,0 21,152 0,152"/></svg>';
-  function money(n){ return '$'+n.toFixed(2); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function headPrice(p){ var d=Math.floor(p), c=Math.round((p-d)*100); return '<span class="pr">$'+d+(c?'<sup>'+(c<10?'0':'')+c+'</sup>':'')+'</span>'; }
-  function render(M, checked){
+  function render(M){   // no prices are drawn: they live on Toast
   var jump=[], html='';
   if(!M.groups.length){ $('menu').innerHTML='<p class="fine">Our menu is not showing here right now. Today\u2019s menu is on Toast.</p>'; $('jump').innerHTML=''; return; }
   M.groups.forEach(function(g){
     if(g.nav) jump.push('<a href="#'+g.id+'">'+esc(g.nav)+'</a>');
-    html+='<section class="grp" id="'+g.id+'" aria-labelledby="h-'+g.id+'">'+'<h2 id="h-'+g.id+'"'+(g.price?' aria-label="'+esc(g.name)+', '+money(g.price)+' each"':'')+'>'+(g.price?headPrice(g.price):'')+esc(g.name)+'</h2><ul class="items'+(g.compact?' compact':'')+'">';
+    html+='<section class="grp" id="'+g.id+'" aria-labelledby="h-'+g.id+'">'+'<h2 id="h-'+g.id+'">'+esc(g.name)+'</h2><ul class="items'+(g.compact?' compact':'')+'">';
     g.items.forEach(function(it){
-      var price=it.price||g.price, own=!g.price||price!==g.price, tags=(it.tags||[]).slice(); if(it.soldOut) tags.push('Sold out today');
-      html+='<li class="it'+(it.solo?' solo':'')+(it.soldOut?' out':'')+'"><h3>'+esc(it.name)+(own?'<span class="p">'+(it.from?'from ':'')+money(price)+'</span>':'')+'</h3>'
+      var tags=(it.tags||[]).slice(); if(it.soldOut) tags.push('Sold out today');
+      html+='<li class="it'+(it.solo?' solo':'')+(it.soldOut?' out':'')+'"><h3>'+esc(it.name)+'</h3>'
         +(it.desc?'<p class="ds">'+esc(it.desc)+'</p>':'')+(tags.length?'<p class="tg">'+tags.map(esc).join(' · ')+'</p>':'')+'</li>';
     });
     html+='</ul>'+(g.note?'<p class="barnote">'+esc(g.note)+'</p>':'')+'</section>';
   });
   html+='<div class="orn" aria-hidden="true"><i></i></div><p class="fine">All dishes may come into contact with allergens even if not listed as primary ingredients. Please ask us for more information.</p>'
-    +(checked?'<p class="fine">Prices last checked '+esc(checked)+'. Today\u2019s prices and what\u2019s sold out are on Toast.</p>':'');
+    +'<p class="fine">Prices, and what\u2019s sold out today, are <a data-link="order" href="'+esc(((window.TACO_SITE||{}).links||{}).order||'#')+'" target="_blank" rel="noopener">on Toast<span class="ext" aria-hidden="true">\u2197</span></a>.</p>';
   $('menu').innerHTML=html; $('jump').innerHTML=jump.join(SL);
   }
   window.TACO_RENDER_MENU=render;
-  render(window.TACO_MENU, (window.TACO_SITE||{}).pricesChecked);
+  render(window.TACO_MENU);
 })();
 </script>

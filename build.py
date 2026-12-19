@@ -109,36 +109,27 @@ def place_facts(page_html, site):
         out = re.sub(r'<div data-day-group>.*?</div>(?:\n\s*(?=<div data-day-group>))?', group, out, flags=re.S)
     return out
 
-def money(n): return '$%.2f' % n
-
-def head_price(p):
-    d = int(p); c = int(round((p - d) * 100))
-    return '<span class="pr">$%d%s</span>' % (d, '<sup>%02d</sup>' % c if c else '')
-
 def mesc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 SLASH = '<svg class="sl" viewBox="-4 -4 108 166" aria-hidden="true"><polygon class="offset" points="75,5 96,5 26,157 5,157"/><polygon class="face" points="70,0 91,0 21,152 0,152"/></svg>'
 
-def menu_html(menu, checked):
-    """The menu as HTML, so the page shows it before (or without) any script. The script in menu.html draws the same thing."""
+def menu_html(menu, order):
+    """The menu as HTML, so the page shows it before (or without) any script. The script in menu.html draws the same thing.
+    No prices are shown: they live on Toast, which the last line links to. A price in the data only says the item is on the menu."""
     jump, out = [], ''
     for g in menu.get('groups', []):
         if g.get('nav'): jump.append('<a href="#%s">%s</a>' % (g['id'], mesc(g['nav'])))
-        price = g.get('price')
-        out += '<section class="grp" id="%s" aria-labelledby="h-%s"><h2 id="h-%s"%s>%s%s</h2><ul class="items%s">' % (
-            g['id'], g['id'], g['id'], ' aria-label="%s, %s each"' % (mesc(g['name']), money(price)) if price else '',
-            head_price(price) if price else '', mesc(g['name']), ' compact' if g.get('compact') else '')
+        out += '<section class="grp" id="%s" aria-labelledby="h-%s"><h2 id="h-%s">%s</h2><ul class="items%s">' % (
+            g['id'], g['id'], g['id'], mesc(g['name']), ' compact' if g.get('compact') else '')
         for it in g.get('items', []):
-            p = it.get('price') or price; own = (not price) or p != price
             tags = list(it.get('tags') or []) + (['Sold out today'] if it.get('soldOut') else [])
-            out += '<li class="it%s%s"><h3>%s%s</h3>%s%s</li>' % (
+            out += '<li class="it%s%s"><h3>%s</h3>%s%s</li>' % (
                 ' solo' if it.get('solo') else '', ' out' if it.get('soldOut') else '', mesc(it['name']),
-                '<span class="p">%s%s</span>' % ('from ' if it.get('from') else '', money(p)) if own else '',
                 '<p class="ds">%s</p>' % mesc(it['desc']) if it.get('desc') else '',
                 '<p class="tg">%s</p>' % ' · '.join(mesc(t) for t in tags) if tags else '')
         out += '</ul>%s</section>' % ('<p class="barnote">%s</p>' % mesc(g['note']) if g.get('note') else '')
     out += ('<div class="orn" aria-hidden="true"><i></i></div><p class="fine">All dishes may come into contact with allergens even if not listed as primary ingredients. Please ask us for more information.</p>'
-            + ('<p class="fine">Prices last checked %s. Today’s prices and what’s sold out are on Toast.</p>' % mesc(checked) if checked else ''))
+            + '<p class="fine">Prices, and what’s sold out today, are <a data-link="order" href="%s" target="_blank" rel="noopener">on Toast<span class="ext" aria-hidden="true">↗</span></a>.</p>' % mesc(order))
     return out, SLASH.join(jump)
 
 def size_data_images(page_html):
@@ -203,7 +194,7 @@ def build():
     header, footer = read('partials', 'header.html').strip(), read('partials', 'footer.html').strip()
     base_path = urlparse(conf.get('url', '')).path or '/'
     if not base_path.endswith('/'): base_path += '/'
-    menu_body, menu_jump = menu_html(menu, site.get('pricesChecked'))
+    menu_body, menu_jump = menu_html(menu, site['links']['order'])
     pages = sorted(f[:-5] for f in os.listdir(os.path.join(SRC, 'pages')) if f.endswith('.html'))
     for page in pages:
         meta, main, own = front(read('pages', page + '.html'))

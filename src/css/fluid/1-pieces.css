@@ -24,6 +24,8 @@ button { font: inherit; color: inherit; }
 .lead { font-size: var(--t-lead); line-height: 1.5; margin: 0; max-width: var(--w-text); }
 .text { margin: 0; max-width: var(--w-text); }
 .fine { font-size: var(--t-small); line-height: 1.5; color: var(--ink-muted); margin: 0; }
+.fine a { color: var(--ink); }
+.fine a .ext { margin-left: 0.2em; }
 .eyebrow { font-size: var(--t-small); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin: 0; }
 a.link { color: var(--ink); text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: 0.2em; }
 a.link:hover { text-decoration-thickness: var(--rule); }

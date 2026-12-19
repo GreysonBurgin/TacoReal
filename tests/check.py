@@ -67,8 +67,11 @@ for g in menu['groups']:
     check('id="%s"' % g['id'] in m, 'menu.html: section %s is not in the page' % g['id'])
     for it in g['items']:
         check(build.mesc(it['name']) in m, 'menu.html: %s is not in the page' % it['name'])
-        if it.get('price'): check(build.money(it['price']) in m, 'menu.html: the price of %s is not in the page' % it['name'])
 check(len({g['id'] for g in menu['groups']}) == len(menu['groups']), 'menu.json: two sections share an id')
+check('class="pr"' not in m and 'class="p"' not in m and 'money(' not in m, 'menu.html: a price is drawn; prices live on Toast')
+for name in ('menu', 'secret', 'about'):      # the prices ruling: no per-item price on these pages. Happy hour, T/aco Tuesday, catering and event figures are elsewhere and stay.
+    check(not re.search(r'\$\s?\d', re.sub(r'<script.*?</script>', '', build.read('pages', name + '.html'), flags=re.S)), '%s.html: a price is typed into the page' % name)
+if not os.environ.get('TACO_FACTS'): check(not re.search(r'\$\s?\d', json.dumps([[g['name'], g.get('note', ''), [(i['name'], i.get('desc', ''), i.get('tags', [])) for i in g['items']]] for g in menu['groups']])), 'menu.json: a price is written into a name, description, tag or note')
 home = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
 ld = json.loads(re.search(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', home, re.S).group(1).replace('<\\/', '</'))
 check(ld['telephone'] == site['info']['phone'] and len(ld['openingHoursSpecification']) == sum(1 for h in site['hours'] if not h.get('closed')), 'index.html: the facts for search engines do not match site.json')

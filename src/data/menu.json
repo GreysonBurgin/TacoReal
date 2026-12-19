@@ -64,12 +64,12 @@
       ]
     },
     {
-      "id": "tacos-6-50",
-      "name": "Tacos",
+      "id": "specialty-tacos",
+      "name": "Specialty Tacos",
       "price": 6.5,
       "items": [
         {
-          "id": "tacos-6-50-asada",
+          "id": "specialty-tacos-asada",
           "name": "Asada",
           "desc": "Braised chopped beef, guacamole, pico de gallo, spicy crema, cilantro.",
           "tags": [
@@ -77,32 +77,32 @@
           ]
         },
         {
-          "id": "tacos-6-50-barbacoa",
+          "id": "specialty-tacos-barbacoa",
           "name": "Barbacoa",
           "desc": "Grilled barbacoa beef, grilled onions, crema, cotija, roasted salsa verde, cilantro."
         },
         {
-          "id": "tacos-6-50-bbq-pork",
+          "id": "specialty-tacos-bbq-pork",
           "name": "BBQ Pork",
           "desc": "BBQ shredded pork shoulder, cabbage mix, chipotle salsa, tomatoes."
         },
         {
-          "id": "tacos-6-50-buffalo-chicken",
+          "id": "specialty-tacos-buffalo-chicken",
           "name": "Buffalo Chicken",
           "desc": "Buffalo shredded chicken, cheese, lettuce, ranch."
         },
         {
-          "id": "tacos-6-50-chorizo",
+          "id": "specialty-tacos-chorizo",
           "name": "Chorizo",
           "desc": "Seasoned ground pork, black beans, cotija, sour cream, cilantro."
         },
         {
-          "id": "tacos-6-50-holy-mole",
+          "id": "specialty-tacos-holy-mole",
           "name": "Holy Mole",
           "desc": "Chicken cooked in duck fat, cabbage, red onion, radish, cilantro, avocado, cotija, sour cream."
         },
         {
-          "id": "tacos-6-50-korean-bbq",
+          "id": "specialty-tacos-korean-bbq",
           "name": "Korean BBQ",
           "desc": "Pork belly in Korean pepper sauce, vinegar slaw, pickled onion, cilantro, honey.",
           "tags": [
@@ -110,17 +110,17 @@
           ]
         },
         {
-          "id": "tacos-6-50-pblt",
+          "id": "specialty-tacos-pblt",
           "name": "PBLT",
           "desc": "Braised pork belly, guajillo sauce, lettuce, tomato, bacon, chipotle mayo."
         },
         {
-          "id": "tacos-6-50-philly-cheese-steak",
+          "id": "specialty-tacos-philly-cheese-steak",
           "name": "Philly Cheese Steak",
           "desc": "Steak, sautéed white onion, queso, chipotle mayo, tomatoes, cilantro."
         },
         {
-          "id": "tacos-6-50-steak",
+          "id": "specialty-tacos-steak",
           "name": "Steak",
           "desc": "Grilled steak, guacamole, pico de gallo, cotija, spicy crema.",
           "tags": [
@@ -128,7 +128,7 @@
           ]
         },
         {
-          "id": "tacos-6-50-duck",
+          "id": "specialty-tacos-duck",
           "name": "Duck",
           "desc": "Braised duck in verde mole, cracklings, cabbage, cotija, crema."
         }
@@ -408,7 +408,7 @@
       "name": "Kids’ drinks",
       "price": 3,
       "compact": true,
-      "note": "Margaritas, beer and the rest of the bar are poured in the room. Margs on the run go home by the litre: House $50, Coin $55, Flavored $60.",
+      "note": "Margaritas, beer and the rest of the bar are poured in the room. Margs on the run go home by the litre.",
       "items": [
         {
           "id": "kids-drinks-coke",
