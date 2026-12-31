@@ -15,5 +15,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/cloudflare.yml/enable"
           gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable"

@@ -1,10 +1,14 @@
 # Builds the site, checks it, and uploads dist/ to the Cloudflare Pages project in T/aco's account.
-# For now it runs for the fluid branch and by hand, as the preview of the rebuild. At the switch it takes over from pages.yml.
+#   main   -> the real site: no concept line, open to search, built for T/aco's own address. Also rebuilt every two hours from the owner's sheet.
+#   fluid  -> a preview at fluid.<PROJECT>.pages.dev, with the concept line, closed to search.
 # Needs two repository secrets: CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (permission: Account, Cloudflare Pages, Edit).
+# The real site's address is https://tacocolorado.com unless the repository variable LIVE_URL says otherwise (Settings > Secrets and variables > Actions > Variables).
 name: Publish to Cloudflare
 on:
   push:
-    branches: [fluid]
+    branches: [main, fluid]
+  schedule:
+    - cron: '23 */2 * * *'   # every two hours, from main: writes the facts in the owner's sheet into the pages themselves. 12 a day keeps well inside the free plan's 500 uploads a month.
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +16,8 @@ concurrency:
   group: cloudflare-${{ github.ref_name }}
   cancel-in-progress: true
 env:
-  PROJECT: tacocolorado                    # the Pages project; its address is <PROJECT>.pages.dev, and each branch gets <branch>.<PROJECT>.pages.dev
+  PROJECT: tacocolorado                    # the Pages project; its own address is <PROJECT>.pages.dev, and each other branch gets <branch>.<PROJECT>.pages.dev
+  LIVE_URL: ${{ vars.LIVE_URL || 'https://tacocolorado.com' }}
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 jobs:
@@ -23,10 +28,15 @@ jobs:
       - name: Stop early if the secrets are missing
         run: |
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Add the repository secrets CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN, then run this again."; exit 1; fi
-      - name: Work out this build's address
+      - name: Work out what this build is
         run: |
-          if [ "$GITHUB_REF_NAME" = "main" ]; then echo "TACO_URL=https://$PROJECT.pages.dev" >> "$GITHUB_ENV"; else echo "TACO_URL=https://$GITHUB_REF_NAME.$PROJECT.pages.dev" >> "$GITHUB_ENV"; fi
-      - run: python3 tests/check.py --from-sheet   # reads the owner's sheet (falls back to the last good copy, then src/data), builds the site for that address and checks it; a failure stops here
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            echo "TACO_URL=$LIVE_URL" >> "$GITHUB_ENV"; echo "TACO_LIVE=1" >> "$GITHUB_ENV"
+            echo "TACO_LAST_GOOD=https://$PROJECT.pages.dev/last-good.json" >> "$GITHUB_ENV"   # the last good sheet read is always fetched from the project's own address, which exists before and after the domain points here
+          else
+            echo "TACO_URL=https://$GITHUB_REF_NAME.$PROJECT.pages.dev" >> "$GITHUB_ENV"
+          fi
+      - run: python3 tests/check.py --from-sheet   # reads the owner's sheet (falls back to the last good copy, then src/data), builds the site for that address and checks it; a failure stops here and the site already online is left alone
       - name: Create the Pages project the first time
         run: npx --yes wrangler@4 pages project list | grep -qw "$PROJECT" || npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main
       - name: Upload

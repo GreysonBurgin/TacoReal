@@ -248,6 +248,9 @@ def build():
         write(file, out)
     live = [p for p in pages if p != '404']; base = conf.get('url', '').rstrip('/') + '/'
     open_to_search = not conf.get('concept')
+    links = site.get('links', {})      # addresses people may still have from the site before this one; Cloudflare Pages reads this file, other hosts ignore it
+    write('_redirects', ''.join('%s %s %s\n' % r for r in [(p, links[k], 302) for k, ps in (('order', ('/order', '/order-online')), ('giftcards', ('/gift-cards', '/giftcards')), ('reservations', ('/reservations', '/reserve'))) for p in ps if links.get(k)]
+          + [('/locations', '/#location', 301), ('/location', '/#location', 301), ('/hours', '/#location', 301), ('/contact', '/#location', 301), ('/private-events', '/events', 301), ('/happy-hour', '/#happy-hour', 301)]))
     write('robots.txt', 'User-agent: *\n' + ('Allow: /\nSitemap: %ssitemap.xml\n' % base if open_to_search else 'Disallow: /\n'))
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join('  <url><loc>%s%s</loc></url>\n' % (base, '' if p == 'index' else p + '.html') for p in live) + '</urlset>\n')
@@ -281,6 +284,7 @@ def load_data():
     USED_FACTS = None
     site = json.loads(read('data', 'site.json')); menu = json.loads(read('data', 'menu.json'))
     if os.environ.get('TACO_URL'): site.setdefault('site', {})['url'] = os.environ['TACO_URL']      # the same source published at a second address (the Cloudflare preview) builds its links for that address
+    if os.environ.get('TACO_LIVE'): site.setdefault('site', {})['concept'] = False                   # the real site: no concept line, open to search. Set only by the publish to T/aco's own address
     path = os.environ.get('TACO_FACTS')
     if path:
         try:
