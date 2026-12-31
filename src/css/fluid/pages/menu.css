@@ -33,7 +33,7 @@
 .menu .fine { text-align: center; font-style: italic; color: var(--ink); padding-top: var(--s-5); }
 @media (min-width: 48em) {
   .items { grid-template-columns: 1fr 1fr; }
-  .it.solo { grid-column: 1 / -1; }
+  .it.solo, .items:not(.compact) > .it:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* an item left alone on the last row sits in the middle */
   .items.compact { grid-template-columns: repeat(4, 1fr); gap: var(--s-4) var(--s-5); }
 }
 
